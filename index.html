@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth bg-[#f5f5f7] w-full max-w-full overflow-x-hidden text-[#1d1d1f]">
+<html lang="es" class="bg-[#f5f5f7] w-full max-w-full text-[#1d1d1f]">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -97,6 +97,14 @@
 
         *, ::before, ::after { box-sizing: border-box; }
         * { -webkit-tap-highlight-color: transparent; }
+        html, body {
+            overflow-x: clip;
+            overscroll-behavior-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        @media (min-width: 768px) and (pointer: fine) {
+            html { scroll-behavior: smooth; }
+        }
         
         body { 
             font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif; 
@@ -203,7 +211,7 @@
             opacity: 0; 
             width: 100%; 
             max-width: 100vw; 
-            overflow-x: hidden; 
+            overflow-x: clip; 
         }
         .page-view.active { 
             display: block !important; 
@@ -264,12 +272,22 @@
         .reveal-up { 
             opacity: 0; 
             transform: translate3d(0, 14px, 0); 
-            transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s cubic-bezier(0.22, 1, 0.36, 1); 
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); 
             will-change: opacity, transform;
         }
         .reveal-up.active { 
             opacity: 1; 
             transform: translate3d(0, 0, 0); 
+        }
+        @media (max-width: 767px), (pointer: coarse) {
+            .reveal-up {
+                transform: translate3d(0, 6px, 0);
+                transition: opacity 0.38s ease-out, transform 0.38s ease-out;
+                will-change: auto;
+            }
+            .scroll-parallax-hero, .scroll-fade-layer {
+                will-change: auto;
+            }
         }
         .scroll-parallax-hero {
             will-change: transform;
@@ -536,9 +554,9 @@
 
     </style>
 </head>
-<body class="antialiased overflow-x-hidden w-full max-w-full selection:bg-purple-600 selection:text-white bg-[#f5f5f7] text-[#1d1d1f]">
+<body class="antialiased w-full max-w-full selection:bg-purple-600 selection:text-white bg-[#f5f5f7] text-[#1d1d1f]">
     
-    <div id="main-site-wrapper" class="bg-[#f5f5f7] min-h-screen flex flex-col justify-between opacity-100 relative w-full max-w-full overflow-hidden">
+    <div id="main-site-wrapper" class="bg-[#f5f5f7] min-h-screen flex flex-col justify-between opacity-100 relative w-full max-w-full" style="overflow-x: clip;">
         
         <!-- FONDOS AMBIENTALES SUTILES ESTILO APPLE (#0071e3 & #5e82b0) -->
         <div class="absolute inset-0 overflow-hidden -z-10 pointer-events-none">
@@ -4399,28 +4417,9 @@
                             const finalW = cropMaxX - cropMinX + 1;
                             const finalH = cropMaxY - cropMinY + 1;
 
-                            // Fondo oscuro redondeado sutil para que el emblema llene el icono y resalte en pestañas claras y oscuras
-                            const radius = Math.round(outSize * 0.22);
-                            outCtx.save();
-                            outCtx.beginPath();
-                            outCtx.moveTo(radius, 0);
-                            outCtx.lineTo(outSize - radius, 0);
-                            outCtx.quadraticCurveTo(outSize, 0, outSize, radius);
-                            outCtx.lineTo(outSize, outSize - radius);
-                            outCtx.quadraticCurveTo(outSize, outSize, outSize - radius, outSize);
-                            outCtx.lineTo(radius, outSize);
-                            outCtx.quadraticCurveTo(0, outSize, 0, outSize - radius);
-                            outCtx.lineTo(0, radius);
-                            outCtx.quadraticCurveTo(0, 0, radius, 0);
-                            outCtx.closePath();
-                            const bgGrad = outCtx.createLinearGradient(0, 0, outSize, outSize);
-                            bgGrad.addColorStop(0, '#070b14');
-                            bgGrad.addColorStop(1, '#111827');
-                            outCtx.fillStyle = bgGrad;
-                            outCtx.fill();
-
-                            // Escalar el emblema al 92% del contenedor para máxima presencia visual
-                            const targetBox = outSize * 0.92;
+                            // Fondo 100% transparente con el isotipo escalado al máximo tamaño visible
+                            outCtx.clearRect(0, 0, outSize, outSize);
+                            const targetBox = outSize * 0.98;
                             const scale = targetBox / Math.max(finalW, finalH);
                             const destW = Math.round(finalW * scale);
                             const destH = Math.round(finalH * scale);
@@ -4428,7 +4427,6 @@
                             const destY = Math.round((outSize - destH) / 2);
 
                             outCtx.drawImage(img, cropMinX, cropMinY, finalW, finalH, destX, destY, destW, destH);
-                            outCtx.restore();
                             cropped = true;
                         }
                     } catch(corsErr) {
@@ -7476,18 +7474,33 @@
         let targetScrollY = 0;
         let smoothScrollY = 0;
 
+        function isMobileNativeScroll() {
+            return window.innerWidth < 768 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+        }
+
         function applyScrollEffectsAt(sy) {
             if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            const isCompact = window.innerWidth < 768;
+
+            // En móvil desactivar transformaciones JS por scroll para flujo 100% nativo sin resistencia
+            if (isMobileNativeScroll()) {
+                document.querySelectorAll('.page-view.active [data-scroll-parallax]').forEach(img => {
+                    if (img.style.transform) img.style.transform = '';
+                });
+                document.querySelectorAll('.page-view.active [data-scroll-fade]').forEach(content => {
+                    if (content.style.transform) content.style.transform = '';
+                    if (content.style.opacity) content.style.opacity = '';
+                });
+                return;
+            }
 
             document.querySelectorAll('.page-view.active [data-scroll-parallax]').forEach(img => {
                 const container = img.parentElement;
                 if (!container) return;
-                const speed = (parseFloat(img.getAttribute('data-scroll-parallax')) || 0.24) * (isCompact ? 0.45 : 0.65);
+                const speed = (parseFloat(img.getAttribute('data-scroll-parallax')) || 0.24) * 0.65;
                 const maxShift = Math.max(140, container.offsetHeight * 0.28);
                 const offset = Math.min(maxShift, Math.max(0, sy * speed));
                 const prog = Math.max(0, Math.min(1, sy / Math.max(420, container.offsetHeight)));
-                const scale = 1.02 + prog * (isCompact ? 0.025 : 0.045);
+                const scale = 1.02 + prog * 0.045;
                 img.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
             });
 
@@ -7496,7 +7509,7 @@
                 if (!hero) return;
                 const startFade = Math.max(90, hero.offsetTop * 0.4);
                 const prog = Math.max(0, Math.min(1, Math.max(0, sy - startFade) / Math.max(380, hero.offsetHeight * 0.85)));
-                const driftY = prog * (isCompact ? 12 : 20);
+                const driftY = prog * 20;
                 const op = Math.max(0.55, 1 - prog * 0.45);
                 content.style.transform = `translate3d(0, ${driftY.toFixed(2)}px, 0)`;
                 content.style.opacity = op.toFixed(3);
@@ -7504,6 +7517,11 @@
         }
 
         function stepSmoothScrollEffects() {
+            if (isMobileNativeScroll()) {
+                applyScrollEffectsAt(0);
+                scrollRafId = null;
+                return;
+            }
             const diff = targetScrollY - smoothScrollY;
             if (Math.abs(diff) < 0.35) {
                 smoothScrollY = targetScrollY;
@@ -7517,13 +7535,14 @@
         }
 
         function updateScrollEffects() {
+            if (isMobileNativeScroll()) return;
             targetScrollY = window.scrollY || window.pageYOffset || 0;
             if (!scrollRafId) {
                 scrollRafId = requestAnimationFrame(stepSmoothScrollEffects);
             }
         }
 
-        // --- EFECTO DE CHISPAS DE COLORES CON GRAVEDAD (ESCRITORIO Y MÓVIL) ---
+        // --- EFECTO DE CHISPAS Y DESTELLOS DE COLORES CON GRAVEDAD (ESCRITORIO Y MÓVIL) ---
         function initColorSparks() {
             if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             const canvas = document.getElementById('spark-canvas');
@@ -7533,9 +7552,11 @@
 
             const SPARK_COLORS = ['#0071e3', '#38bdf8', '#8b5cf6', '#a78bfa', '#ec4899', '#f472b6', '#f59e0b', '#06b6d4'];
             const particles = [];
+            const flashes = [];
             let rafId = null;
             let lastX = null;
             let lastY = null;
+            let lastBurstTs = 0;
             let width = window.innerWidth;
             let height = window.innerHeight;
 
@@ -7552,32 +7573,119 @@
             resizeCanvas();
             window.addEventListener('resize', resizeCanvas, { passive: true });
 
-            function spawnSparks(x, y, count, boost = 1, dxHint = 0, dyHint = 0) {
-                const maxCap = width < 768 ? 85 : 135;
-                for (let i = 0; i < count; i++) {
-                    if (particles.length >= maxCap) particles.shift();
-                    const angle = Math.random() * Math.PI * 2;
-                    const speed = (0.65 + Math.random() * 2.15) * boost;
-                    particles.push({
-                        x: x + (Math.random() - 0.5) * 4,
-                        y: y + (Math.random() - 0.5) * 4,
-                        vx: Math.cos(angle) * speed + dxHint * 0.08,
-                        vy: Math.sin(angle) * speed - (0.75 + Math.random() * 1.1) * boost + dyHint * 0.04,
-                        gravity: 0.12 + Math.random() * 0.08,
-                        drag: 0.984,
-                        radius: 1.5 + Math.random() * 2.4,
-                        life: 1,
-                        decay: 0.017 + Math.random() * 0.016,
-                        color: SPARK_COLORS[Math.floor(Math.random() * SPARK_COLORS.length)]
-                    });
-                }
+            function ensureLoop() {
                 if (!rafId) {
                     rafId = requestAnimationFrame(renderSparks);
                 }
             }
 
+            function spawnFlash(x, y, isTouch = false) {
+                const c1 = SPARK_COLORS[Math.floor(Math.random() * 4)];
+                const c2 = SPARK_COLORS[4 + Math.floor(Math.random() * 4)];
+                flashes.push({
+                    x,
+                    y,
+                    r: isTouch ? 10 : 6,
+                    maxR: isTouch ? 56 : 38,
+                    life: 1,
+                    decay: isTouch ? 0.036 : 0.045,
+                    c1,
+                    c2,
+                    rot: Math.random() * Math.PI
+                });
+                if (flashes.length > 12) flashes.shift();
+                ensureLoop();
+            }
+
+            function spawnSparks(x, y, count, boost = 1, dxHint = 0, dyHint = 0, ringOffset = 0) {
+                const maxCap = width < 768 ? 105 : 145;
+                for (let i = 0; i < count; i++) {
+                    if (particles.length >= maxCap) particles.shift();
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = (0.8 + Math.random() * 2.5) * boost;
+                    const offset = ringOffset ? (ringOffset * (0.55 + Math.random() * 0.6)) : 0;
+                    particles.push({
+                        x: x + Math.cos(angle) * offset + (Math.random() - 0.5) * 4,
+                        y: y + Math.sin(angle) * offset + (Math.random() - 0.5) * 4,
+                        vx: Math.cos(angle) * speed + dxHint * 0.08,
+                        vy: Math.sin(angle) * speed - (0.85 + Math.random() * 1.25) * boost + dyHint * 0.04,
+                        gravity: 0.13 + Math.random() * 0.08,
+                        drag: 0.984,
+                        radius: (ringOffset ? 2.1 : 1.55) + Math.random() * 2.4,
+                        life: 1,
+                        decay: 0.017 + Math.random() * 0.016,
+                        color: SPARK_COLORS[Math.floor(Math.random() * SPARK_COLORS.length)]
+                    });
+                }
+                ensureLoop();
+            }
+
+            function triggerTapBurst(x, y, isTouch) {
+                const now = performance.now();
+                if (now - lastBurstTs < 45) return;
+                lastBurstTs = now;
+                spawnFlash(x, y, isTouch);
+                spawnSparks(x, y, isTouch ? 18 : 13, isTouch ? 1.5 : 1.35, 0, 0, isTouch ? 12 : 4);
+            }
+
             function renderSparks() {
                 ctx.clearRect(0, 0, width, height);
+
+                // 1. Destellos expansivos de colores del formato (especialmente visibles al tocar en móvil)
+                for (let i = flashes.length - 1; i >= 0; i--) {
+                    const f = flashes[i];
+                    f.life -= f.decay;
+                    if (f.life <= 0) {
+                        flashes.splice(i, 1);
+                        continue;
+                    }
+                    const prog = 1 - f.life;
+                    const curR = f.r + (f.maxR - f.r) * (1 - Math.pow(1 - prog, 3));
+                    const alpha = Math.max(0, f.life);
+
+                    ctx.save();
+                    const grad = ctx.createRadialGradient(f.x, f.y, curR * 0.15, f.x, f.y, curR);
+                    grad.addColorStop(0, f.c1);
+                    grad.addColorStop(0.55, f.c2);
+                    grad.addColorStop(1, 'rgba(255,255,255,0)');
+                    ctx.globalAlpha = alpha * 0.36;
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, curR, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Anillo luminoso arcoíris sutil
+                    const ringGrad = ctx.createLinearGradient(f.x - curR, f.y - curR, f.x + curR, f.y + curR);
+                    ringGrad.addColorStop(0, f.c1);
+                    ringGrad.addColorStop(0.5, '#a78bfa');
+                    ringGrad.addColorStop(1, f.c2);
+                    ctx.globalAlpha = alpha * 0.72;
+                    ctx.strokeStyle = ringGrad;
+                    ctx.lineWidth = Math.max(1.2, 2.8 * alpha);
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, curR * 0.85, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    // Destello estelar de 4 puntas en el centro del toque
+                    const starLen = curR * 0.52 * alpha;
+                    if (starLen > 2) {
+                        ctx.translate(f.x, f.y);
+                        ctx.rotate(f.rot + prog * 0.5);
+                        ctx.globalAlpha = alpha * 0.85;
+                        ctx.fillStyle = '#ffffff';
+                        ctx.beginPath();
+                        for (let s = 0; s < 4; s++) {
+                            const a = (s * Math.PI) / 2;
+                            ctx.lineTo(Math.cos(a) * starLen, Math.sin(a) * starLen);
+                            ctx.lineTo(Math.cos(a + Math.PI / 4) * (starLen * 0.22), Math.sin(a + Math.PI / 4) * (starLen * 0.22));
+                        }
+                        ctx.closePath();
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+
+                // 2. Chispas de colores con física de gravedad
                 for (let i = particles.length - 1; i >= 0; i--) {
                     const p = particles[i];
                     p.vx *= p.drag;
@@ -7594,23 +7702,20 @@
                     const alpha = Math.max(0, p.life);
                     const r = p.radius * (0.45 + alpha * 0.65);
 
-                    // Halo luminoso suave del color de la marca
                     ctx.save();
-                    ctx.globalAlpha = alpha * 0.42;
+                    ctx.globalAlpha = alpha * 0.44;
                     ctx.fillStyle = p.color;
                     ctx.beginPath();
-                    ctx.arc(p.x, p.y, r * 2.3, 0, Math.PI * 2);
+                    ctx.arc(p.x, p.y, r * 2.35, 0, Math.PI * 2);
                     ctx.fill();
 
-                    // Núcleo chispeante
-                    ctx.globalAlpha = alpha * 0.95;
+                    ctx.globalAlpha = alpha * 0.96;
                     ctx.fillStyle = p.color;
                     ctx.beginPath();
                     ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
                     ctx.fill();
 
-                    // Destello interior brillante
-                    ctx.globalAlpha = alpha * 0.75;
+                    ctx.globalAlpha = alpha * 0.8;
                     ctx.fillStyle = '#ffffff';
                     ctx.beginPath();
                     ctx.arc(p.x, p.y, r * 0.42, 0, Math.PI * 2);
@@ -7618,7 +7723,7 @@
                     ctx.restore();
                 }
 
-                if (particles.length > 0) {
+                if (particles.length > 0 || flashes.length > 0) {
                     rafId = requestAnimationFrame(renderSparks);
                 } else {
                     ctx.clearRect(0, 0, width, height);
@@ -7630,38 +7735,36 @@
                 if (lastX === null || lastY === null) {
                     lastX = x;
                     lastY = y;
-                    spawnSparks(x, y, isTouch ? 2 : 2, 0.85);
+                    spawnSparks(x, y, 2, isTouch ? 1.0 : 0.85);
                     return;
                 }
                 const dx = x - lastX;
                 const dy = y - lastY;
                 const dist = Math.hypot(dx, dy);
-                if (dist >= (isTouch ? 9 : 7)) {
+                if (dist >= (isTouch ? 10 : 7)) {
                     const qty = dist > 28 ? 3 : 2;
-                    spawnSparks(x, y, qty, isTouch ? 0.9 : 0.85, Math.max(-14, Math.min(14, dx)), Math.max(-14, Math.min(14, dy)));
+                    spawnSparks(x, y, qty, isTouch ? 1.05 : 0.85, Math.max(-14, Math.min(14, dx)), Math.max(-14, Math.min(14, dy)));
                     lastX = x;
                     lastY = y;
                 }
             }
 
-            // Escritorio (mouse / stylus)
+            // Escritorio y punteros táctiles unificados
             window.addEventListener('pointermove', (ev) => {
-                if (ev.pointerType === 'touch') return;
-                handleMovePoint(ev.clientX, ev.clientY, false);
+                handleMovePoint(ev.clientX, ev.clientY, ev.pointerType === 'touch');
             }, { passive: true });
 
             window.addEventListener('pointerdown', (ev) => {
-                if (ev.pointerType === 'touch') return;
-                spawnSparks(ev.clientX, ev.clientY, 12, 1.35);
+                triggerTapBurst(ev.clientX, ev.clientY, ev.pointerType === 'touch');
             }, { passive: true });
 
-            // Móvil (toque y deslizamiento táctil con la misma física y gravedad)
+            // Respaldo táctil nativo para iOS Safari / Android (passive para nunca frenar el scroll)
             window.addEventListener('touchstart', (ev) => {
                 if (!ev.touches || !ev.touches.length) return;
                 const t = ev.touches[0];
                 lastX = t.clientX;
                 lastY = t.clientY;
-                spawnSparks(t.clientX, t.clientY, 11, 1.25);
+                triggerTapBurst(t.clientX, t.clientY, true);
             }, { passive: true });
 
             window.addEventListener('touchmove', (ev) => {
@@ -7675,10 +7778,9 @@
                 lastY = null;
             }, { passive: true });
 
-            // Exponer estado mínimo para verificación y depuración
             window.__amazingSparks = {
-                emit: (x, y, n = 8) => spawnSparks(x, y, n, 1.15),
-                activeCount: () => particles.length
+                emit: (x, y, n = 12) => { spawnFlash(x, y, true); spawnSparks(x, y, n, 1.35, 0, 0, 10); },
+                activeCount: () => particles.length + flashes.length
             };
         }
 
@@ -7806,7 +7908,7 @@
                             entry.target.classList.add('active');
                         }
                     });
-                }, { threshold: 0.06, rootMargin: '0px 0px -4% 0px' });
+                }, { threshold: 0.04, rootMargin: '0px 0px 90px 0px' });
                 
                 document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
             } else {
