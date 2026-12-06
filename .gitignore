@@ -1,0 +1,12 @@
+# Protect against accidental secret / credential commits
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*secret*
+*credentials*
+serviceAccountKey*.json
+.DS_Store
+node_modules/

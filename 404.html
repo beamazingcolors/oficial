@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" class="bg-[#070b14] text-white antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>404 | Amazing Colors Tours</title>
+    <meta name="robots" content="noindex, follow">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.tailwindcss.com; img-src 'self' https: data:; font-src 'self' https: data:; object-src 'none'; base-uri 'self';">
+    <link rel="icon" type="image/png" href="https://beamazingcolors.github.io/oficial/lg2.png">
+    <script>
+        if (location.protocol === 'http:' && !['localhost', '127.0.0.1', '::1', ''].includes(location.hostname)) {
+            location.replace('https://' + location.host + location.pathname + location.search + location.hash);
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-8 bg-gradient-to-br from-[#05070e] via-[#0b1020] to-[#120b1f]">
+    <main class="w-full max-w-xl bg-white/5 backdrop-blur-xl border border-white/15 rounded-3xl p-7 sm:p-10 text-center shadow-2xl">
+        <img src="https://beamazingcolors.github.io/oficial/lg2.png" alt="Amazing Colors" class="w-24 h-24 mx-auto object-contain mb-4 drop-shadow-[0_0_24px_rgba(0,113,227,0.4)]">
+        <p class="text-[11px] uppercase tracking-[0.28em] text-purple-300 font-bold mb-2">Error 404</p>
+        <h1 id="err-title" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-3">Ruta no encontrada</h1>
+        <p id="err-desc" class="text-sm text-slate-300 leading-relaxed mb-7">La dirección solicitada no existe o cambió de ubicación. Vuelve a explorar nuestros yates, tours privados y cotizador oficial en Cancún y la Riviera Maya.</p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+            <a id="cta-home" href="/oficial/?page=inicio" class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-gradient-to-r from-[#0071e3] via-[#8b5cf6] to-[#ec4899] text-white font-bold text-xs uppercase tracking-[0.15em] shadow-lg">Volver al Inicio</a>
+            <a id="cta-cat" href="/oficial/?page=catalogo" class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs uppercase tracking-[0.15em]">Ver Catálogo</a>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 text-xs text-slate-400 border-t border-white/10 pt-5">
+            <a href="/oficial/?page=legado" class="hover:text-white transition-colors">Legado</a>
+            <span>•</span>
+            <a href="/oficial/?page=cotizador" class="hover:text-white transition-colors">Cotizador</a>
+            <span>•</span>
+            <a href="/oficial/?page=reserva" class="hover:text-white transition-colors">Reserva</a>
+            <span>•</span>
+            <button type="button" onclick="toggleLang404()" id="lang-switch-404" class="text-purple-300 hover:text-white font-bold uppercase cursor-pointer">EN</button>
+        </div>
+    </main>
+    <script>
+        (function normalizeRootLinks() {
+            const base = location.pathname.startsWith('/oficial/') ? '/oficial/' : '/';
+            document.querySelectorAll('a[href^="/oficial/"]').forEach(a => {
+                if (base === '/') a.setAttribute('href', a.getAttribute('href').replace('/oficial/', '/'));
+            });
+        })();
+        let lang404 = 'es';
+        function toggleLang404() {
+            lang404 = lang404 === 'es' ? 'en' : 'es';
+            document.documentElement.lang = lang404;
+            document.getElementById('err-title').textContent = lang404 === 'es' ? 'Ruta no encontrada' : 'Page Not Found';
+            document.getElementById('err-desc').textContent = lang404 === 'es'
+                ? 'La dirección solicitada no existe o cambió de ubicación. Vuelve a explorar nuestros yates, tours privados y cotizador oficial en Cancún y la Riviera Maya.'
+                : 'The requested URL could not be found or has moved. Continue exploring our private yachts, curated tours, and trip planner in Cancún and Riviera Maya.';
+            document.getElementById('cta-home').textContent = lang404 === 'es' ? 'Volver al Inicio' : 'Return Home';
+            document.getElementById('cta-cat').textContent = lang404 === 'es' ? 'Ver Catálogo' : 'Explore Catalog';
+            document.getElementById('lang-switch-404').textContent = lang404 === 'es' ? 'EN' : 'ES';
+        }
+    </script>
+</body>
+</html>

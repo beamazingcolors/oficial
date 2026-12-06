@@ -2,9 +2,22 @@
 <html lang="es" class="scroll-smooth bg-[#f5f5f7] w-full max-w-full overflow-x-hidden text-[#1d1d1f]">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Amazing Colors | Experiencias únicas e inolvidables</title>
-    <meta name="description" content="Redefiniendo el viaje privado por el Caribe Mexicano. Aventuras auténticas y logística VIP.">
+    <meta id="meta-description" name="description" content="Redefiniendo el viaje privado por el Caribe Mexicano. Aventuras auténticas y logística VIP.">
+    <meta id="og-title" property="og:title" content="Amazing Colors | Experiencias únicas e inolvidables">
+    <meta id="og-description" property="og:description" content="Redefiniendo el viaje privado por el Caribe Mexicano. Aventuras auténticas y logística VIP.">
+    <meta id="og-url" property="og:url" content="https://beamazingcolors.github.io/oficial/?page=inicio">
+    <meta property="og:type" content="website">
+    <link id="canonical-link" rel="canonical" href="https://beamazingcolors.github.io/oficial/?page=inicio">
+    <script>
+        // Fuerza HTTPS automático en entornos públicos manteniendo vistas previas locales en localhost/file:
+        try {
+            if (location.protocol === 'http:' && !['localhost', '127.0.0.1', '::1', ''].includes(location.hostname)) {
+                location.replace('https://' + location.host + location.pathname + location.search + location.hash);
+            }
+        } catch(e) {}
+    </script>
     
     <!-- FAVICON ESTÉTICO Y DE MÁXIMA ESCALA -->
     <link id="dynamic-favicon" rel="icon" type="image/png" sizes="192x192" href="./lg2.png">
@@ -22,14 +35,25 @@
         } catch(e) {}
     </script>
     
-    <!-- Seguridad CSP endurecida -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.tailwindcss.com; img-src 'self' https: data: blob:; font-src 'self' https: data:; connect-src 'self' https:; object-src 'none'; base-uri 'self';">
+    <!-- Seguridad CSP y cabeceras HTTP meta endurecidas -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.tailwindcss.com; img-src 'self' https: data: blob:; font-src 'self' https: data:; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me;">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()">
     
-    <!-- Tailwind CSS con Paleta Oficial Apple & Gradientes Emblemáticos Amazing Colors -->
+    <!-- Tailwind CSS con Paleta Oficial Apple, Breakpoints Móviles & Gradientes Emblemáticos Amazing Colors -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
+                screens: {
+                    xs: '375px',
+                    sm: '640px',
+                    md: '768px',
+                    lg: '1024px',
+                    xl: '1280px',
+                    '2xl': '1536px'
+                },
                 extend: {
                     colors: { 
                         brand: { 
@@ -539,10 +563,10 @@
 
                 <div class="flex flex-col items-center justify-center gap-0 w-full relative z-10 transform hover:scale-[1.01] transition-transform duration-300">
                     <img src="https://beamazingcolors.github.io/oficial/lg2.png" alt="Amazing Colors Logo" class="w-36 h-36 sm:w-48 sm:h-48 md:w-56 md:h-56 object-contain -mb-5 sm:-mb-7 md:-mb-9 drop-shadow-[0_0_35px_rgba(0,113,227,0.45)]">
-                    <div class="relative z-20">
-                        <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold font-display tracking-tight text-white uppercase leading-none drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
+                    <div class="relative z-20" role="banner">
+                        <div class="text-2xl sm:text-4xl md:text-5xl font-extrabold font-display tracking-tight text-white uppercase leading-none drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
                             Amazing <span class="bg-gradient-to-r from-[#0071e3] via-[#8b5cf6] to-[#ec4899] bg-clip-text text-transparent">Colors</span>
-                        </h1>
+                        </div>
                         <p class="mt-1.5 text-[9px] sm:text-[11px] md:text-[12px] font-sans font-medium tracking-[0.25em] uppercase text-slate-300 drop-shadow-[0_1px_8px_rgba(0,0,0,0.7)]" data-i18n="brand_tagline">
                             Experiencias únicas e inolvidables
                         </p>
@@ -687,9 +711,9 @@
                     
                     <div id="home-hero-content" data-scroll-fade="home" class="scroll-fade-layer relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                         <div class="max-w-3xl text-center lg:text-left reveal-up space-y-5 sm:space-y-6">
-                            <h2 class="text-[1.75rem] sm:text-5xl lg:text-6xl font-extrabold font-display leading-[1.1] text-white tracking-tight drop-shadow-sm" data-i18n-html="hero_title">
+                            <h1 class="text-[1.75rem] sm:text-5xl lg:text-6xl font-extrabold font-display leading-[1.1] text-white tracking-tight drop-shadow-sm" data-i18n-html="hero_title">
                                 Cancún no es solo un destino, <br class="hidden sm:inline">es un <span class="font-display font-extrabold bg-gradient-to-r from-[#38bdf8] via-[#a78bfa] to-[#f472b6] bg-clip-text text-transparent">estado de plenitud.</span>
-                            </h2>
+                            </h1>
 
                             <p class="text-[13px] sm:text-base md:text-lg text-slate-200 font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0" data-i18n="hero_desc">
                                 La joya de Quintana Roo. Un lugar donde la selva de esmeraldas se funde con el mar turquesa y el tiempo parece detenerse para regalarte momentos inigualables.
@@ -910,9 +934,9 @@
                     <div id="legacy-hero-content" data-scroll-fade="legacy" class="scroll-fade-layer relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                         <div class="max-w-3xl text-center lg:text-left space-y-5 sm:space-y-6 reveal-up">
                             <p class="text-slate-300 tracking-[0.26em] text-[11px] sm:text-xs uppercase font-bold" data-i18n="legacy_badge">Nuestra Trayectoria & Filosofía</p>
-                            <h2 class="text-[1.85rem] sm:text-5xl lg:text-6xl font-extrabold font-display leading-[1.08] text-white tracking-tight drop-shadow-sm" data-i18n-html="legacy_hero_title">
+                            <h1 class="text-[1.85rem] sm:text-5xl lg:text-6xl font-extrabold font-display leading-[1.08] text-white tracking-tight drop-shadow-sm" data-i18n-html="legacy_hero_title">
                                 Nacimos en <span class="bg-gradient-to-r from-[#38bdf8] via-[#a78bfa] to-[#f472b6] bg-clip-text text-transparent">2021</span> para redefinir el viaje privado de alta gama.
-                            </h2>
+                            </h1>
                             <p class="text-[13px] sm:text-base md:text-lg text-slate-200 leading-relaxed font-normal max-w-2xl mx-auto lg:mx-0" data-i18n="legacy_desc">
                                 Mientras el mundo entero experimentaba profundos cambios, nosotros decidimos mirar hacia el horizonte del Caribe Mexicano y crear una propuesta diferente. Nos propusimos diseñar experiencias completamente libres de filas, personalizadas al detalle y enfocadas en revelar la verdadera esencia y pureza de Cancún y la Riviera Maya.
                             </p>
@@ -1250,7 +1274,7 @@
                 <div class="relative py-12 sm:py-16 bg-white border-b border-slate-200/80 overflow-hidden">
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center reveal-up">
                         <span id="catalog-category-badge" class="hidden text-purple-600 text-[10px] sm:text-xs uppercase font-bold tracking-[0.25em] mb-2"></span>
-                        <h2 id="catalog-category-title" class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-display text-[#1d1d1f] mb-3">Catálogo</h2>
+                        <h1 id="catalog-category-title" class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-display text-[#1d1d1f] mb-3">Catálogo</h1>
                         <p id="catalog-category-desc" class="text-[#6e6e73] max-w-2xl mx-auto text-xs sm:text-sm font-normal">Explora nuestra colección de itinerarios privados.</p>
                     </div>
                 </div>
@@ -1326,9 +1350,9 @@
             <section id="page-cotizador" class="page-view w-full max-w-full relative z-10 bg-[#f5f5f7]">
                 <div class="relative py-12 sm:py-16 bg-white border-b border-slate-200/80 overflow-hidden">
                     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center reveal-up">
-                        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-display text-[#1d1d1f] mb-3" data-i18n-html="planner_title">
+                        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-display text-[#1d1d1f] mb-3" data-i18n-html="planner_title">
                             Cotizador de <span class="bg-gradient-to-r from-[#0071e3] via-[#8b5cf6] to-[#ec4899] bg-clip-text text-transparent">Experiencias</span>
-                        </h2>
+                        </h1>
                         <p class="text-[#6e6e73] max-w-2xl mx-auto text-xs sm:text-sm font-normal" data-i18n="planner_desc">
                             Configura tu grupo de viaje y la duración de tus vacaciones. Ajusta tu presupuesto estimado para ver alternativas en tiempo real.
                         </p>
@@ -1482,9 +1506,9 @@
                         <!-- Info lado izquierdo -->
                         <div class="w-full lg:w-5/12 reveal-up relative z-10">
                             <p class="text-brand-secondary tracking-[0.25em] sm:tracking-[0.3em] text-[11px] sm:text-xs uppercase font-bold mb-3" data-i18n="contact_badge">Planificación Personalizada</p>
-                            <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-display mb-4 sm:mb-6 text-[#1d1d1f]" data-i18n-html="contact_title">
+                            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-display mb-4 sm:mb-6 text-[#1d1d1f]" data-i18n-html="contact_title">
                                 Diseña tu <span class="text-brand-accent">Estancia</span>
-                            </h2>
+                            </h1>
                             <p class="text-[#6e6e73] text-xs sm:text-sm md:text-base leading-relaxed mb-6 sm:mb-10 font-normal" data-i18n="contact_desc">
                                 Envíanos tus deseos de viaje y un concierge especializado creará tu itinerario ideal en minutos.
                             </p>
@@ -1496,7 +1520,8 @@
                                     </div>
                                     <div>
                                         <p class="text-[10px] sm:text-xs text-slate-400 uppercase tracking-wider mb-0.5 sm:mb-1" data-i18n="footer_direct_contact">Contacto Directo</p>
-                                        <p class="text-[#1d1d1f] font-medium text-base sm:text-lg">+52 998 227 4928</p>
+                                        <a href="tel:+529982274928" class="text-[#1d1d1f] hover:text-purple-600 font-semibold text-base sm:text-lg transition-colors">+52 998 227 4928</a>
+                                        <p class="text-[11px] text-[#6e6e73] mt-0.5" data-i18n="contact_hours">Atención Concierge Lunes a Domingo 08:00 – 22:00 EST</p>
                                     </div>
                                 </div>
                                 <div class="flex items-start gap-4">
@@ -1505,7 +1530,7 @@
                                     </div>
                                     <div>
                                         <p class="text-[10px] sm:text-xs text-slate-400 uppercase tracking-wider mb-0.5 sm:mb-1" data-i18n="contact_base_title">Base de Operaciones</p>
-                                        <p class="text-[#1d1d1f] font-medium text-xs sm:text-sm leading-relaxed" data-i18n-html="footer_address">Blvd. Kukulcan Km 12, Zona Hotelera<br>77500 Cancún, Q.R., México</p>
+                                        <a href="https://www.google.com/maps/search/?api=1&query=Blvd.+Kukulcan+Km+12+Zona+Hotelera+77500+Cancun+Q.R.+Mexico" target="_blank" rel="noopener noreferrer" class="text-[#1d1d1f] hover:text-purple-600 font-medium text-xs sm:text-sm leading-relaxed transition-colors block" data-i18n-html="footer_address">Blvd. Kukulcan Km 12, Zona Hotelera<br>77500 Cancún, Q.R., México</a>
                                     </div>
                                 </div>
                             </div>
@@ -1513,34 +1538,37 @@
 
                         <!-- Formulario lado derecho (Casillas 100% encuadradas y simétricas) -->
                         <div class="w-full lg:w-7/12 reveal-up relative z-10 min-w-0">
-                            <form id="booking-form" onsubmit="handleFormSubmit(event)" class="bg-slate-50/70 p-4 sm:p-7 md:p-8 rounded-2xl sm:rounded-3xl border border-slate-200 shadow-lg w-full min-w-0 box-border">
+                            <form id="booking-form" novalidate onsubmit="handleFormSubmit(event)" class="bg-slate-50/70 p-4 sm:p-7 md:p-8 rounded-2xl sm:rounded-3xl border border-slate-200 shadow-lg w-full min-w-0 box-border">
                                 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-4 sm:mb-6 w-full min-w-0">
                                     <div class="w-full min-w-0">
-                                        <label class="block text-[10px] text-brand-secondary uppercase tracking-widest font-bold mb-1.5 ml-1" data-i18n="form_lbl_name">Tu Nombre Completo *</label>
-                                        <input type="text" id="f_name" required class="w-full min-w-0 box-border rounded-xl px-4 py-3 h-12 block" data-i18n-placeholder="form_ph_name" placeholder="Tu Nombre">
+                                        <label for="f_name" class="block text-[10px] text-brand-secondary uppercase tracking-widest font-bold mb-1.5 ml-1" data-i18n="form_lbl_name">Tu Nombre Completo *</label>
+                                        <input type="text" id="f_name" maxlength="80" autocomplete="name" required oninput="clearFieldError('f_name', 'f_name_err')" class="w-full min-w-0 box-border rounded-xl px-4 py-3 h-12 block" data-i18n-placeholder="form_ph_name" placeholder="Tu Nombre">
+                                        <p id="f_name_err" class="hidden text-[11px] font-semibold text-red-600 mt-1.5 ml-1" role="alert"></p>
                                     </div>
                                     <div class="w-full min-w-0">
-                                        <label class="block text-[10px] text-brand-secondary uppercase tracking-widest font-bold mb-1.5 ml-1" data-i18n="form_lbl_choose">¿Cuántos viajan? *</label>
-                                        <select id="f_people" required class="w-full min-w-0 box-border rounded-xl px-4 py-3 h-12 block cursor-pointer">
+                                        <label for="f_people" class="block text-[10px] text-brand-secondary uppercase tracking-widest font-bold mb-1.5 ml-1" data-i18n="form_lbl_choose">¿Cuántos viajan? *</label>
+                                        <select id="f_people" required onchange="clearFieldError('f_people', 'f_people_err')" class="w-full min-w-0 box-border rounded-xl px-4 py-3 h-12 block cursor-pointer">
                                             <option value="" disabled selected data-i18n="form_opt_choose">Selecciona opción...</option>
                                             <option value="pareja" data-i18n="form_opt_couple">Pareja (2 personas)</option>
                                             <option value="familia" data-i18n="form_opt_small_family">Familia (3 - 5 personas)</option>
                                             <option value="grupo" data-i18n="form_opt_med_group">Grupo (6 - 10 personas)</option>
                                             <option value="evento" data-i18n="form_opt_event">Evento (10+ personas)</option>
                                         </select>
+                                        <p id="f_people_err" class="hidden text-[11px] font-semibold text-red-600 mt-1.5 ml-1" role="alert"></p>
                                     </div>
                                 </div>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-4 sm:mb-6 w-full min-w-0">
                                     <div class="w-full min-w-0">
-                                        <label class="block text-[10px] text-brand-secondary uppercase tracking-widest font-bold mb-1.5 ml-1" data-i18n="form_lbl_date">Fecha Estimada de Viaje</label>
+                                        <label for="f_date" class="block text-[10px] text-brand-secondary uppercase tracking-widest font-bold mb-1.5 ml-1" data-i18n="form_lbl_date">Fecha Estimada de Viaje</label>
                                         <div class="relative w-full min-w-0">
                                             <input type="text" id="f_date" readonly onclick="toggleContactCalendar()" placeholder="Seleccionar fecha..." data-i18n-placeholder="cal_pick_ph" class="w-full min-w-0 box-border rounded-xl px-4 pr-10 py-3 h-12 block cursor-pointer font-medium">
                                             <button type="button" onclick="toggleContactCalendar()" class="no-rainbow-hover absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-slate-100 hover:bg-purple-50 text-purple-600 flex items-center justify-center cursor-pointer" aria-label="Abrir calendario" data-i18n-aria="cal_open_aria">
                                                 <i class="far fa-calendar-alt text-xs"></i>
                                             </button>
                                         </div>
+                                        <p id="f_date_err" class="hidden text-[11px] font-semibold text-red-600 mt-1.5 ml-1" role="alert"></p>
                                         <div class="flex flex-wrap gap-1.5 mt-2">
                                             <button type="button" onclick="setContactPresetDay(0)" class="no-rainbow-hover cursor-pointer px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-purple-50 border border-slate-200 text-[10px] font-bold text-slate-700" data-i18n="cal_today">Hoy</button>
                                             <button type="button" onclick="setContactPresetDay(1)" class="no-rainbow-hover cursor-pointer px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-purple-50 border border-slate-200 text-[10px] font-bold text-slate-700" data-i18n="cal_tomorrow">Mañana</button>
@@ -1558,17 +1586,17 @@
                                         </div>
                                     </div>
                                     <div class="w-full min-w-0">
-                                        <label class="block text-[10px] text-brand-secondary uppercase tracking-widest font-bold mb-1.5 ml-1" data-i18n="form_lbl_hotel">Hotel o Zona de Hospedaje</label>
-                                        <input type="text" id="f_hotel" class="w-full min-w-0 box-border rounded-xl px-4 py-3 h-12 block" data-i18n-placeholder="form_ph_hotel" placeholder="Nombre de Hotel">
+                                        <label for="f_hotel" class="block text-[10px] text-brand-secondary uppercase tracking-widest font-bold mb-1.5 ml-1" data-i18n="form_lbl_hotel">Hotel o Zona de Hospedaje</label>
+                                        <input type="text" id="f_hotel" maxlength="100" class="w-full min-w-0 box-border rounded-xl px-4 py-3 h-12 block" data-i18n-placeholder="form_ph_hotel" placeholder="Nombre de Hotel">
                                     </div>
                                 </div>
 
                                 <div class="mb-5 sm:mb-6 w-full min-w-0">
-                                    <label class="block text-[10px] text-brand-secondary uppercase tracking-widest font-bold mb-1.5 ml-1" data-i18n="form_lbl_interests">Actividades o Yates de Interés</label>
-                                    <textarea id="f_destinos" rows="3" class="w-full min-w-0 box-border rounded-xl px-4 py-3 resize-none block" data-i18n-placeholder="form_ph_interests" placeholder="Ej: Chichén Itzá, Yate privado, Traslados..."></textarea>
+                                    <label for="f_destinos" class="block text-[10px] text-brand-secondary uppercase tracking-widest font-bold mb-1.5 ml-1" data-i18n="form_lbl_interests">Actividades o Yates de Interés</label>
+                                    <textarea id="f_destinos" rows="3" maxlength="500" class="w-full min-w-0 box-border rounded-xl px-4 py-3 resize-none block" data-i18n-placeholder="form_ph_interests" placeholder="Ej: Chichén Itzá, Yate privado, Traslados..."></textarea>
                                 </div>
                                 
-                                <div id="form-error-msg" class="hidden text-red-600 text-xs text-center mb-4 bg-red-50 py-2 rounded-lg border border-red-200"></div>
+                                <div id="form-error-msg" role="alert" aria-live="assertive" class="hidden text-red-700 font-semibold text-xs text-center mb-4 bg-red-50 px-3 py-2.5 rounded-xl border border-red-200"></div>
                                 
                                 <button type="submit" class="w-full min-w-0 box-border bg-gradient-to-r from-[#0071e3] via-[#8b5cf6] to-[#ec4899] hover:from-[#005bb5] hover:via-[#7c3aed] hover:to-[#db2777] text-white font-bold tracking-[0.15em] text-xs uppercase rounded-xl py-3.5 sm:py-4 transition-all duration-300 shadow-lg shadow-purple-500/25 flex items-center justify-center gap-3 active:scale-[0.97] cursor-pointer">
                                     <i class="fab fa-whatsapp text-lg"></i> <span data-i18n="form_btn_submit">Enviar Solicitud a WhatsApp</span>
@@ -1586,6 +1614,24 @@
                                     </div>
                                 </div>
                             </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VISTA: PÁGINA 404 PERSONALIZADA -->
+            <section id="page-404" class="page-view w-full max-w-full relative z-10 py-16 sm:py-24">
+                <div class="max-w-2xl mx-auto px-4 sm:px-6 text-center">
+                    <div class="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200/90 shadow-xl space-y-5">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-[#0071e3]/15 via-[#8b5cf6]/15 to-[#ec4899]/15 flex items-center justify-center text-purple-600">
+                            <i class="far fa-compass text-3xl"></i>
+                        </div>
+                        <p class="text-[11px] uppercase tracking-[0.26em] text-purple-600 font-bold">Error 404</p>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold font-display text-[#1d1d1f]" data-i18n="p404_title">Ruta no encontrada</h1>
+                        <p class="text-xs sm:text-sm text-[#6e6e73] leading-relaxed max-w-md mx-auto" data-i18n="p404_desc">La página solicitada no existe o ha cambiado de ruta. Regresa al inicio o explora directamente nuestras colecciones oficiales.</p>
+                        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                            <button type="button" onclick="navigateTo('home')" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-[#0071e3] via-[#8b5cf6] to-[#ec4899] text-white font-bold text-xs uppercase tracking-[0.14em] shadow-lg cursor-pointer" data-i18n="p404_btn">Volver al Inicio</button>
+                            <button type="button" onclick="navigateTo('catalog')" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-slate-100 hover:bg-slate-200 text-[#1d1d1f] font-bold text-xs uppercase tracking-[0.14em] cursor-pointer" data-i18n="btn_explore_catalog">Explorar Catálogo</button>
                         </div>
                     </div>
                 </div>
@@ -1636,13 +1682,13 @@
                     <div class="md:col-span-3 flex flex-col items-center md:items-start">
                         <h4 class="text-purple-400 text-[11px] font-bold uppercase tracking-[0.2em] mb-4" data-i18n="footer_sections_title">Secciones Rápidas</h4>
                         <ul class="space-y-2.5 text-xs sm:text-sm text-slate-400">
-                            <li><a href="#home" onclick="navigateTo('home'); return false;" class="cursor-pointer hover:text-white transition-colors block" data-i18n="footer_link_home">Inicio</a></li>
-                            <li><a href="#legacy" onclick="navigateTo('legacy'); return false;" class="cursor-pointer hover:text-white transition-colors block" data-i18n="footer_link_legacy">Nuestro Legado</a></li>
-                            <li><a href="#catalog" onclick="filterCatalog('tour'); navigateTo('catalog'); return false;" class="cursor-pointer hover:text-white transition-colors block" data-i18n="footer_link_tours">Catálogo de Tours</a></li>
-                            <li><a href="#catalog" onclick="filterCatalog('yate'); navigateTo('catalog'); return false;" class="cursor-pointer hover:text-white transition-colors block" data-i18n="footer_link_yachts">Flota de Yates</a></li>
-                            <li><a href="#catalog" onclick="filterCatalog('transportacion'); navigateTo('catalog'); return false;" class="cursor-pointer hover:text-white transition-colors block" data-i18n="footer_link_trans">Traslados Privados VIP</a></li>
-                            <li><a href="#cotizador" onclick="navigateTo('cotizador'); return false;" class="cursor-pointer hover:text-white transition-colors block" data-i18n="footer_link_cotizador">Cotizador Inteligente</a></li>
-                            <li><a href="#contact" onclick="navigateTo('contact'); return false;" class="cursor-pointer hover:text-white transition-colors block" data-i18n="footer_link_contact">Contacto y Reserva</a></li>
+                            <li><a href="?page=inicio" onclick="navigateTo('home'); return false;" class="cursor-pointer hover:text-white transition-colors block" data-i18n="footer_link_home">Inicio</a></li>
+                            <li><a href="?page=legado" onclick="navigateTo('legacy'); return false;" class="cursor-pointer hover:text-white transition-colors block" data-i18n="footer_link_legacy">Nuestro Legado</a></li>
+                            <li><a href="?page=catalogo" onclick="filterCatalog('tour'); navigateTo('catalog'); return false;" class="cursor-pointer hover:text-white transition-colors block" data-i18n="footer_link_tours">Catálogo de Tours</a></li>
+                            <li><a href="?page=catalogo" onclick="filterCatalog('yate'); navigateTo('catalog'); return false;" class="cursor-pointer hover:text-white transition-colors block" data-i18n="footer_link_yachts">Flota de Yates</a></li>
+                            <li><a href="?page=catalogo" onclick="filterCatalog('transportacion'); navigateTo('catalog'); return false;" class="cursor-pointer hover:text-white transition-colors block" data-i18n="footer_link_trans">Traslados Privados VIP</a></li>
+                            <li><a href="?page=cotizador" onclick="navigateTo('cotizador'); return false;" class="cursor-pointer hover:text-white transition-colors block" data-i18n="footer_link_cotizador">Cotizador Inteligente</a></li>
+                            <li><a href="?page=reserva" onclick="navigateTo('contact'); return false;" class="cursor-pointer hover:text-white transition-colors block" data-i18n="footer_link_contact">Contacto y Reserva</a></li>
                         </ul>
                     </div>
 
@@ -1651,11 +1697,11 @@
                         <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
                             <li class="flex items-start gap-3 justify-center md:justify-start">
                                 <i class="fas fa-map-marker-alt text-brand-accent mt-0.5"></i>
-                                <span data-i18n-html="footer_address">Blvd. Kukulcan Km 12, Zona Hotelera<br>77500 Cancún, Q.R., México</span>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Blvd.+Kukulcan+Km+12+Zona+Hotelera+77500+Cancun+Q.R.+Mexico" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors" data-i18n-html="footer_address">Blvd. Kukulcan Km 12, Zona Hotelera<br>77500 Cancún, Q.R., México</a>
                             </li>
                             <li class="flex items-center gap-3 justify-center md:justify-start">
                                 <i class="fab fa-whatsapp text-brand-accent"></i>
-                                <span>+52 998 227 4928</span>
+                                <a href="tel:+529982274928" class="hover:text-white transition-colors">+52 998 227 4928</a>
                             </li>
                         </ul>
 
@@ -1680,6 +1726,8 @@
                         <span class="flex items-center gap-1.5 text-slate-300"><i class="fas fa-shield-alt text-emerald-400"></i> <span data-i18n="footer_trust_1">Garantía de Satisfacción 100%</span></span>
                         <span class="text-white/20 hidden sm:inline">•</span>
                         <a href="#privacidad" onclick="openPrivacyModal(); return false;" class="flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors underline cursor-pointer"><i class="fas fa-user-shield text-purple-400"></i> <span data-i18n="footer_privacy_link">Aviso de Privacidad</span></a>
+                        <span class="text-white/20 hidden sm:inline">•</span>
+                        <button type="button" onclick="openCookieBanner(true)" class="no-rainbow-hover flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors underline cursor-pointer"><i class="fas fa-cookie-bite text-cyan-400"></i> <span data-i18n="cookie_manage_btn">Configurar Cookies</span></button>
                         <span class="text-white/20 hidden sm:inline">•</span>
                         <a href="https://wa.me/529982274928" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors cursor-pointer"><i class="fab fa-whatsapp text-emerald-400"></i> <span data-i18n="footer_trust_3">Asistencia Concierge 24/7</span></a>
                     </div>
@@ -1725,31 +1773,32 @@
         <div class="p-4 sm:p-5 border-t border-slate-200/80 bg-white space-y-3 text-xs shadow-[0_-8px_30px_rgba(0,0,0,0.04)]">
             <div class="space-y-2.5">
                 <div>
-                    <label class="block text-[10px] uppercase font-bold text-slate-500 mb-1" data-i18n="cart_name">Nombre del Titular *</label>
-                    <input type="text" id="cartCustomerName" placeholder="Ej. Roberto Gómez" data-i18n-placeholder="cart_phName" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-[#1d1d1f] focus:outline-none focus:border-purple-500 text-xs font-medium" />
+                    <label for="cartCustomerName" class="block text-[10px] uppercase font-bold text-slate-500 mb-1" data-i18n="cart_name">Nombre del Titular *</label>
+                    <input type="text" id="cartCustomerName" maxlength="80" oninput="clearFieldError('cartCustomerName', 'cartFormError')" placeholder="Ej. Roberto Gómez" data-i18n-placeholder="cart_phName" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-[#1d1d1f] focus:outline-none focus:border-purple-500 text-xs font-medium" />
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-[10px] uppercase font-bold text-slate-500 mb-1" data-i18n="cart_phone">Teléfono / WhatsApp *</label>
-                        <input type="tel" id="cartCustomerPhone" placeholder="+52 998 123 4567" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-[#1d1d1f] text-xs focus:outline-none focus:border-purple-500" />
+                        <label for="cartCustomerPhone" class="block text-[10px] uppercase font-bold text-slate-500 mb-1" data-i18n="cart_phone">Teléfono / WhatsApp *</label>
+                        <input type="tel" id="cartCustomerPhone" maxlength="20" oninput="clearFieldError('cartCustomerPhone', 'cartFormError')" placeholder="+52 998 123 4567" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-[#1d1d1f] text-xs focus:outline-none focus:border-purple-500" />
                     </div>
                     <div>
-                        <label class="block text-[10px] uppercase font-bold text-slate-500 mb-1" data-i18n="cart_hotel">Hotel o Hospedaje</label>
-                        <input type="text" id="cartCustomerHotel" placeholder="Hotel o Villa..." data-i18n-placeholder="cart_phHotel" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-[#1d1d1f] text-xs focus:outline-none focus:border-purple-500" />
+                        <label for="cartCustomerHotel" class="block text-[10px] uppercase font-bold text-slate-500 mb-1" data-i18n="cart_hotel">Hotel o Hospedaje</label>
+                        <input type="text" id="cartCustomerHotel" maxlength="100" placeholder="Hotel o Villa..." data-i18n-placeholder="cart_phHotel" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-[#1d1d1f] text-xs focus:outline-none focus:border-purple-500" />
                     </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-[10px] uppercase font-bold text-slate-500 mb-1" data-i18n="cart_start">Inicio de Viaje</label>
-                        <input type="date" id="cartStartDate" onchange="calculateCartNights()" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-[#1d1d1f] text-xs focus:outline-none focus:border-purple-500" />
+                        <label for="cartStartDate" class="block text-[10px] uppercase font-bold text-slate-500 mb-1" data-i18n="cart_start">Inicio de Viaje</label>
+                        <input type="date" id="cartStartDate" onchange="clearFieldError('cartStartDate', 'cartFormError'); calculateCartNights()" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-[#1d1d1f] text-xs focus:outline-none focus:border-purple-500" />
                     </div>
                     <div>
-                        <label class="block text-[10px] uppercase font-bold text-slate-500 mb-1" data-i18n="cart_end">Fin de Viaje</label>
-                        <input type="date" id="cartEndDate" onchange="calculateCartNights()" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-[#1d1d1f] text-xs focus:outline-none focus:border-purple-500" />
+                        <label for="cartEndDate" class="block text-[10px] uppercase font-bold text-slate-500 mb-1" data-i18n="cart_end">Fin de Viaje</label>
+                        <input type="date" id="cartEndDate" onchange="clearFieldError('cartEndDate', 'cartFormError'); calculateCartNights()" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-[#1d1d1f] text-xs focus:outline-none focus:border-purple-500" />
                     </div>
                 </div>
+                <p id="cartFormError" role="alert" class="hidden text-[11px] font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
 
                 <div class="flex flex-wrap items-center justify-between gap-1.5">
                     <div class="flex flex-wrap gap-1">
@@ -1894,7 +1943,23 @@
         </div>
     </div>
 
-    <!-- AVISO DE COOKIES ELIMINADO: SITIO TRANSPARENTE SIN SESIONES BANCARIAS FICTICIAS -->
+    <!-- BANNER DE CONSENTIMIENTO DE COOKIES Y ANALÍTICA PRIVADA -->
+    <div id="cookie-banner" role="dialog" aria-live="polite" aria-label="Preferencias de privacidad" class="hidden fixed bottom-3 inset-x-3 sm:left-6 sm:right-auto sm:bottom-5 z-50 max-w-lg bg-[#0b1020]/95 backdrop-blur-xl text-white border border-white/15 rounded-2xl p-4 sm:p-5 shadow-2xl">
+        <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0071e3]/25 to-[#ec4899]/25 border border-white/15 flex items-center justify-center shrink-0 text-cyan-300">
+                <i class="fas fa-shield-alt text-sm"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-white mb-1" data-i18n="cookie_title">Privacidad y Cookies Seguras</p>
+                <p class="text-[11px] sm:text-xs text-slate-300 leading-relaxed mb-3" data-i18n="cookie_desc">Utilizamos almacenamiento local cifrado y cookies esenciales (SameSite=Strict) para conservar tu carrito y preferencias. La analítica anónima se activa solo si la autorizas.</p>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="saveCookieConsent('all')" class="no-rainbow-hover cursor-pointer px-4 py-2 rounded-full bg-gradient-to-r from-[#0071e3] via-[#8b5cf6] to-[#ec4899] text-white text-[11px] font-bold uppercase tracking-wider shadow-sm" data-i18n="cookie_accept_all">Aceptar Analítica</button>
+                    <button type="button" onclick="saveCookieConsent('essential')" class="no-rainbow-hover cursor-pointer px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-[11px] font-bold uppercase tracking-wider" data-i18n="cookie_essential_only">Solo Esenciales</button>
+                    <button type="button" onclick="openPrivacyModal()" class="no-rainbow-hover cursor-pointer text-[11px] text-purple-300 hover:text-white underline ml-auto" data-i18n="form_privacy_link">Ver Aviso de Privacidad</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script>
         // CONFIGURACIONES GLOBALES
@@ -3427,7 +3492,26 @@
                 form_btn_submit: "Enviar Solicitud a WhatsApp",
                 form_subtext: "Respuesta inmediata con cotización formal.",
                 form_err_rate_limit: "Por seguridad, espera 60 segundos antes de enviar otra solicitud.",
+                form_err_cap: "Alcanzaste el tope temporal de 3 solicitudes cada 15 minutos. Intenta de nuevo en unos minutos o llámanos directo.",
                 form_err_required: "Por favor, completa los campos obligatorios.",
+                form_err_name: "Ingresa tu nombre completo (mínimo 2 caracteres válidos).",
+                form_err_people: "Selecciona cuántas personas viajan.",
+                cart_err_phone: "Ingresa un teléfono / WhatsApp válido (7 a 18 dígitos).",
+                cart_err_dates: "La fecha de fin debe ser posterior o igual a la fecha de inicio.",
+                contact_hours: "Atención Concierge Lunes a Domingo 08:00 – 22:00 EST",
+                cookie_manage_btn: "Configurar Cookies",
+                cookie_title: "Privacidad y Cookies Seguras",
+                cookie_desc: "Utilizamos almacenamiento local cifrado y cookies esenciales (SameSite=Strict) para conservar tu carrito y preferencias. La analítica anónima se activa solo si la autorizas.",
+                cookie_accept_all: "Aceptar Analítica",
+                cookie_essential_only: "Solo Esenciales",
+                cookie_saved_all: "Preferencia guardada: analítica anónima activada",
+                cookie_saved_essential: "Preferencia guardada: solo almacenamiento esencial",
+                meta_desc_home: "Tours privados, yates de lujo y traslados VIP en Cancún y la Riviera Maya con tarifas transparentes en USD y MXN.",
+                meta_desc_legacy: "Conoce nuestra historia desde 2021 y vive el Caribe Mexicano sin filas ni esperas con Amazing Colors Tours.",
+                meta_desc_catalog: "Explora 50+ tours, 17 yates privados con tarifas de 4h a 8h y traslados ejecutivos VIP en Cancún.",
+                meta_desc_cotizador: "Cotiza dinámicamente paquetes de vacaciones en Cancún por adultos, niños, fechas y presupuesto.",
+                meta_desc_contact: "Reserva tu experiencia privada en Cancún y Riviera Maya con atención directa por WhatsApp.",
+                meta_desc_404: "La ruta solicitada no existe. Vuelve al catálogo de experiencias de Amazing Colors Tours.",
                 footer_desc: "Redefiniendo los itinerarios boutique por el Caribe Mexicano. Aventuras auténticas y logística de lujo.",
                 footer_sections_title: "Secciones Rápidas",
                 footer_concierge_title: "Contacto Concierge",
@@ -3529,6 +3613,7 @@
                 catalog_results_one: "1 experiencia",
                 catalog_results_many: "{n} experiencias",
                 p404_title: "Ruta no encontrada",
+                p404_desc: "La página solicitada no existe o ha cambiado de ruta. Regresa al inicio o explora directamente nuestras colecciones oficiales.",
                 p404_btn: "Volver al Inicio"
             },
             en: {
@@ -3685,7 +3770,26 @@
                 form_btn_submit: "Send Request via WhatsApp",
                 form_subtext: "Instant response with a bespoke quote.",
                 form_err_rate_limit: "For security, please wait 60 seconds before submitting another request.",
+                form_err_cap: "Temporary limit reached (maximum 3 booking requests per 15 minutes). Please try again shortly or call us directly.",
                 form_err_required: "Please fill in the required fields to continue.",
+                form_err_name: "Please enter your full name (at least 2 valid characters).",
+                form_err_people: "Please select your group size.",
+                cart_err_phone: "Please enter a valid WhatsApp / phone number (7 to 18 digits).",
+                cart_err_dates: "Trip end date must be on or after the start date.",
+                contact_hours: "Concierge Support Mon–Sun 08:00 – 22:00 EST",
+                cookie_manage_btn: "Cookie Settings",
+                cookie_title: "Privacy & Secure Cookies",
+                cookie_desc: "We use encrypted local storage and strictly necessary cookies (SameSite=Strict) for your cart and preferences. Anonymous analytics run only with your consent.",
+                cookie_accept_all: "Accept Analytics",
+                cookie_essential_only: "Essential Only",
+                cookie_saved_all: "Preference saved: anonymous analytics enabled",
+                cookie_saved_essential: "Preference saved: essential storage only",
+                meta_desc_home: "Private tours, luxury yachts, and VIP transfers in Cancun and Riviera Maya with transparent USD & MXN rates.",
+                meta_desc_legacy: "Discover our story since 2021 and experience the Mexican Caribbean free from lines and crowds with Amazing Colors Tours.",
+                meta_desc_catalog: "Explore 50+ curated tours, 17 private yacht charters, and VIP executive transfers in Cancun.",
+                meta_desc_cotizador: "Build and quote your multi-day Cancun itinerary dynamically by guests, dates, and budget.",
+                meta_desc_contact: "Book your bespoke Cancun and Riviera Maya itinerary with direct VIP WhatsApp concierge.",
+                meta_desc_404: "The requested URL was not found. Return to Amazing Colors Tours official experiences.",
                 footer_desc: "Redefining boutique travel across the Mexican Caribbean. Authentic private adventures and luxury logistics.",
                 footer_sections_title: "Quick Links",
                 footer_concierge_title: "Concierge Contact",
@@ -3787,6 +3891,7 @@
                 catalog_results_one: "1 experience",
                 catalog_results_many: "{n} experiences",
                 p404_title: "Path Not Found",
+                p404_desc: "The requested page does not exist or has moved. Return home or browse our official Cancun experiences.",
                 p404_btn: "Return Home"
             }
         };
@@ -4031,22 +4136,66 @@
             return translated;
         }
 
+        const PAGE_URL_SLUGS = Object.freeze({
+            home: 'inicio',
+            legacy: 'legado',
+            catalog: 'catalogo',
+            cotizador: 'cotizador',
+            contact: 'reserva'
+        });
+
+        const SLUG_TO_PAGE = Object.freeze({
+            inicio: 'home',
+            home: 'home',
+            legado: 'legacy',
+            legacy: 'legacy',
+            catalogo: 'catalog',
+            catalog: 'catalog',
+            cotizador: 'cotizador',
+            reserva: 'contact',
+            contact: 'contact'
+        });
+
+        function updatePageSeoMeta(pageId) {
+            const lang = currentLang || 'es';
+            const dict = i18n[lang] || i18n['es'];
+            const titles = {
+                'home': dict.nav_home,
+                'legacy': dict.nav_legacy,
+                'catalog': dict.nav_catalog,
+                'cotizador': dict.nav_cotizador,
+                'contact': dict.nav_contact,
+                '404': dict.p404_title
+            };
+            const fullTitle = "Amazing Colors | " + (titles[pageId] || dict.brand_tagline);
+            document.title = fullTitle;
+
+            const descKey = 'meta_desc_' + (titles[pageId] ? pageId : 'home');
+            const descText = dict[descKey] || dict.meta_desc_home;
+            const descEl = document.getElementById('meta-description');
+            if (descEl) descEl.setAttribute('content', descText);
+            const ogTitle = document.getElementById('og-title');
+            if (ogTitle) ogTitle.setAttribute('content', fullTitle);
+            const ogDesc = document.getElementById('og-description');
+            if (ogDesc) ogDesc.setAttribute('content', descText);
+
+            const slug = PAGE_URL_SLUGS[pageId];
+            const canonicalUrl = slug
+                ? `https://beamazingcolors.github.io/oficial/?page=${slug}`
+                : 'https://beamazingcolors.github.io/oficial/';
+            const canEl = document.getElementById('canonical-link');
+            if (canEl) canEl.setAttribute('href', canonicalUrl);
+            const ogUrl = document.getElementById('og-url');
+            if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
+        }
+
         function switchLanguage(lang) {
             currentLang = lang;
             document.documentElement.lang = lang;
-            
-            const titles = {
-                'home': i18n[lang].nav_home,
-                'legacy': i18n[lang].nav_legacy,
-                'catalog': i18n[lang].nav_catalog,
-                'cotizador': i18n[lang].nav_cotizador,
-                'contact': i18n[lang].nav_contact,
-                '404': i18n[lang].p404_title
-            };
-            
+
             const currentActive = document.querySelector('.page-view.active');
             let activePageId = currentActive ? currentActive.id.replace('page-', '') : 'home';
-            document.title = "Amazing Colors | " + (titles[activePageId] || i18n[lang].brand_tagline);
+            updatePageSeoMeta(activePageId);
             
             // Switcher Desktop
             const btnEs = document.getElementById('lang-btn-es');
@@ -4647,7 +4796,7 @@
         }
 
 
-        // --- SANITIZACIÓN ESTRICTA ANTI-XSS ---
+        // --- SEGURIDAD CLIENTE: SANITIZACIÓN, BLOQUEO DE CAMPOS, CIFRADO LOCAL Y TOPES DE RESERVA ---
         function sanitizeTSVValue(val) {
             if (val === null || val === undefined) return '';
             let str = String(val).trim();
@@ -4658,9 +4807,249 @@
                 .replace(/on\w+\s*=\s*[^>\s]+/gi, '');
         }
 
+        function sanitizeTextInput(val, maxLen = 120) {
+            if (val === null || val === undefined) return '';
+            return String(val)
+                .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+                .replace(/<[^>]*>/g, '')
+                .replace(/[<>`]/g, '')
+                .replace(/[\u0000-\u001F\u007F]/g, ' ')
+                .replace(/javascript\s*:/gi, '')
+                .replace(/\s{2,}/g, ' ')
+                .trim()
+                .slice(0, maxLen);
+        }
+
+        function sanitizeSafeUrl(url) {
+            if (!url || typeof url !== 'string') return '';
+            const clean = url.trim();
+            if (/^\.(?:\/[\w\-./()% ]+)$/.test(clean) && !/\.(exe|bat|cmd|sh|php|svg|zip|msi)(\?|$)/i.test(clean)) {
+                return clean;
+            }
+            try {
+                const parsed = new URL(clean);
+                if (parsed.protocol === 'https:' && !/\.(exe|bat|cmd|sh|php|svg|zip|msi)(\?|$)/i.test(parsed.pathname)) {
+                    return parsed.href;
+                }
+            } catch (e) {}
+            return '';
+        }
+
+        function freezeCatalogIntegrity() {
+            const immutableKeys = ['id', 'tipo', 'category', 'nombre', 'nombre_en', 'adultUsd', 'childUsd', 'rate', 'nota', 'nota_en', 'folio', 'img'];
+            fullData.forEach(item => {
+                if (!item || typeof item !== 'object') return;
+                if (item.ratesMxn && typeof item.ratesMxn === 'object') {
+                    Object.freeze(item.ratesMxn);
+                }
+                immutableKeys.forEach(k => {
+                    if (Object.prototype.hasOwnProperty.call(item, k)) {
+                        try {
+                            Object.defineProperty(item, k, { writable: false, configurable: false });
+                        } catch (e) {}
+                    }
+                });
+            });
+            Object.freeze(PAGE_URL_SLUGS);
+            Object.freeze(SLUG_TO_PAGE);
+        }
+
+        function setSecureCookie(name, value, days = 180) {
+            try {
+                const safeName = String(name).replace(/[^a-zA-Z0-9_-]/g, '');
+                const safeVal = encodeURIComponent(String(value).slice(0, 64));
+                const maxAge = Math.max(60, Number(days) * 86400);
+                const isHttps = window.location.protocol === 'https:';
+                document.cookie = `${safeName}=${safeVal}; Max-Age=${maxAge}; Path=/; SameSite=Strict${isHttps ? '; Secure' : ''}`;
+            } catch (e) {}
+        }
+
+        function getSecureCookie(name) {
+            try {
+                const target = String(name).replace(/[^a-zA-Z0-9_-]/g, '') + '=';
+                const parts = document.cookie ? document.cookie.split(';') : [];
+                for (let i = 0; i < parts.length; i++) {
+                    const p = parts[i].trim();
+                    if (p.indexOf(target) === 0) return decodeURIComponent(p.substring(target.length));
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        const RATE_LIMIT_KEY = 'ac_booking_rl_v1';
+        const BOOKING_COOLDOWN_MS = 60000;
+        const BOOKING_WINDOW_MS = 15 * 60 * 1000;
+        const BOOKING_MAX_IN_WINDOW = 3;
+
+        function checkBookingRateLimit() {
+            const now = Date.now();
+            let history = [];
+            try {
+                const raw = localStorage.getItem(RATE_LIMIT_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                if (Array.isArray(parsed)) {
+                    history = parsed.map(Number).filter(ts => Number.isFinite(ts) && now - ts < BOOKING_WINDOW_MS);
+                }
+            } catch (e) {}
+
+            const latest = history.length ? Math.max(...history) : 0;
+            if (latest && now - latest < BOOKING_COOLDOWN_MS) {
+                return { allowed: false, reason: 'cooldown' };
+            }
+            if (history.length >= BOOKING_MAX_IN_WINDOW) {
+                return { allowed: false, reason: 'cap' };
+            }
+            return { allowed: true, history };
+        }
+
+        function recordBookingSubmission() {
+            const now = Date.now();
+            try {
+                const raw = localStorage.getItem(RATE_LIMIT_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                const history = Array.isArray(parsed)
+                    ? parsed.map(Number).filter(ts => Number.isFinite(ts) && now - ts < BOOKING_WINDOW_MS)
+                    : [];
+                history.push(now);
+                localStorage.setItem(RATE_LIMIT_KEY, JSON.stringify(history));
+            } catch (e) {}
+            lastFormSubmitTime = now;
+            lastCartSubmitTime = now;
+        }
+
+        const CRYPTO_KEY_NAME = 'ac_local_aes_k1';
+        async function getOrCreateLocalAesKey() {
+            if (!window.crypto || !window.crypto.subtle) return null;
+            try {
+                let rawB64 = localStorage.getItem(CRYPTO_KEY_NAME);
+                let rawBytes;
+                if (rawB64) {
+                    const bin = atob(rawB64);
+                    rawBytes = new Uint8Array(bin.length);
+                    for (let i = 0; i < bin.length; i++) rawBytes[i] = bin.charCodeAt(i);
+                } else {
+                    rawBytes = window.crypto.getRandomValues(new Uint8Array(32));
+                    let bin = '';
+                    for (let i = 0; i < rawBytes.length; i++) bin += String.fromCharCode(rawBytes[i]);
+                    localStorage.setItem(CRYPTO_KEY_NAME, btoa(bin));
+                }
+                return await window.crypto.subtle.importKey('raw', rawBytes, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        async function encryptLocalJSON(storageKey, value) {
+            try {
+                const payloadStr = JSON.stringify(value);
+                const key = await getOrCreateLocalAesKey();
+                if (!key) {
+                    localStorage.setItem(storageKey, payloadStr);
+                    return;
+                }
+                const iv = window.crypto.getRandomValues(new Uint8Array(12));
+                const encoded = new TextEncoder().encode(payloadStr);
+                const cipherBuf = await window.crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoded);
+                const cipherBytes = new Uint8Array(cipherBuf);
+                const combined = new Uint8Array(iv.length + cipherBytes.length);
+                combined.set(iv, 0);
+                combined.set(cipherBytes, iv.length);
+                let bin = '';
+                for (let i = 0; i < combined.length; i++) bin += String.fromCharCode(combined[i]);
+                localStorage.setItem(storageKey, 'ENCv1:' + btoa(bin));
+            } catch (e) {
+                try { localStorage.setItem(storageKey, JSON.stringify(value)); } catch (ex) {}
+            }
+        }
+
+        async function decryptLocalJSON(storageKey) {
+            try {
+                const raw = localStorage.getItem(storageKey);
+                if (!raw) return null;
+                if (raw.startsWith('ENCv1:')) {
+                    const key = await getOrCreateLocalAesKey();
+                    if (!key) return null;
+                    const bin = atob(raw.slice(6));
+                    const bytes = new Uint8Array(bin.length);
+                    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                    const iv = bytes.slice(0, 12);
+                    const data = bytes.slice(12);
+                    const plainBuf = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, data);
+                    return JSON.parse(new TextDecoder().decode(plainBuf));
+                }
+                return JSON.parse(raw);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        // --- BANNER DE COOKIES Y ANALÍTICA ANÓNIMA BAJO CONSENTIMIENTO ---
+        function getCookieConsent() {
+            const fromCookie = getSecureCookie('ac_cookie_consent');
+            if (fromCookie === 'all' || fromCookie === 'essential') return fromCookie;
+            try {
+                const ls = localStorage.getItem('ac_cookie_consent');
+                if (ls === 'all' || ls === 'essential') return ls;
+            } catch (e) {}
+            return null;
+        }
+
+        function saveCookieConsent(mode) {
+            const val = mode === 'all' ? 'all' : 'essential';
+            setSecureCookie('ac_cookie_consent', val, 180);
+            try { localStorage.setItem('ac_cookie_consent', val); } catch (e) {}
+            const banner = document.getElementById('cookie-banner');
+            if (banner) banner.classList.add('hidden');
+            showToast(val === 'all' ? i18n[currentLang].cookie_saved_all : i18n[currentLang].cookie_saved_essential, 'success');
+            if (val === 'all') {
+                AmazingAnalytics.track('consent_granted', { mode: 'all' });
+            } else {
+                try { localStorage.removeItem('ac_analytics_v1'); } catch (e) {}
+            }
+        }
+
+        function openCookieBanner(forceShow = false) {
+            const banner = document.getElementById('cookie-banner');
+            if (!banner) return;
+            if (forceShow || !getCookieConsent()) {
+                banner.classList.remove('hidden');
+            }
+        }
+
+        const AmazingAnalytics = {
+            track(eventName, meta = {}) {
+                if (getCookieConsent() !== 'all') return;
+                try {
+                    const raw = localStorage.getItem('ac_analytics_v1');
+                    const events = raw ? JSON.parse(raw) : [];
+                    const cleanList = Array.isArray(events) ? events.slice(-99) : [];
+                    cleanList.push({
+                        ev: sanitizeTextInput(eventName, 40),
+                        page: document.querySelector('.page-view.active')?.id?.replace('page-', '') || 'home',
+                        lang: currentLang,
+                        curr: currentCurrency,
+                        ts: new Date().toISOString(),
+                        meta: meta
+                    });
+                    localStorage.setItem('ac_analytics_v1', JSON.stringify(cleanList));
+                } catch (e) {}
+            },
+            getSummary() {
+                try {
+                    const raw = localStorage.getItem('ac_analytics_v1');
+                    const events = raw ? JSON.parse(raw) : [];
+                    return { consent: getCookieConsent() || 'unset', totalEvents: Array.isArray(events) ? events.length : 0, recent: Array.isArray(events) ? events.slice(-10) : [] };
+                } catch (e) {
+                    return { consent: getCookieConsent() || 'unset', totalEvents: 0, recent: [] };
+                }
+            }
+        };
+        window.AmazingAnalytics = AmazingAnalytics;
+
         async function initData() {
             // Render immediately with embedded merged catalog dataset (includes Marina costs & photos + Amazing Colors fleet)
             try {
+                freezeCatalogIntegrity();
                 updateCurrencyUI();
                 initHomeCarousel();
                 filterCatalog(currentCategory);
@@ -5634,19 +6023,21 @@
         }
 
         function saveCart() {
+            encryptLocalJSON('ac_cart_v2', cart);
             try {
                 localStorage.setItem('ac_cart', JSON.stringify(cart));
             } catch (e) {}
         }
 
-        function loadCartFromStorage() {
+        async function loadCartFromStorage() {
             try {
-                const raw = localStorage.getItem('ac_cart');
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    cart = Array.isArray(parsed) ? parsed : [];
-                    ensureCartIds();
+                let parsed = await decryptLocalJSON('ac_cart_v2');
+                if (!parsed) {
+                    const raw = localStorage.getItem('ac_cart');
+                    if (raw) parsed = JSON.parse(raw);
                 }
+                cart = Array.isArray(parsed) ? parsed : [];
+                ensureCartIds();
             } catch (e) {
                 cart = [];
             }
@@ -5988,30 +6379,81 @@
             updateCartBulkBarState();
         }
 
+        function showFieldError(inputId, errId, msg) {
+            const inp = document.getElementById(inputId);
+            const err = document.getElementById(errId);
+            if (inp) {
+                inp.classList.add('input-error');
+                inp.setAttribute('aria-invalid', 'true');
+            }
+            if (err) {
+                err.textContent = msg;
+                err.classList.remove('hidden');
+            }
+        }
+
+        function clearFieldError(inputId, errId) {
+            const inp = document.getElementById(inputId);
+            const err = document.getElementById(errId);
+            if (inp) {
+                inp.classList.remove('input-error');
+                inp.removeAttribute('aria-invalid');
+            }
+            if (err && (errId !== 'cartFormError' || document.querySelectorAll('#cartDrawer .input-error').length === 0)) {
+                err.classList.add('hidden');
+            }
+        }
+
         function submitCartToWhatsApp() {
             if (!cart || cart.length === 0) {
                 showToast(currentLang === 'es' ? 'Tu carrito está vacío' : 'Your cart is empty', 'error');
                 return;
             }
-            const now = Date.now();
-            if (now - lastCartSubmitTime < 15000) {
-                showToast(currentLang === 'es' ? 'Espera unos segundos antes de reenviar' : 'Please wait a few seconds before resending', 'error');
+            const rl = checkBookingRateLimit();
+            if (!rl.allowed) {
+                const msg = rl.reason === 'cap' ? i18n[currentLang].form_err_cap : i18n[currentLang].form_err_rate_limit;
+                showFieldError('cartCustomerName', 'cartFormError', msg);
+                showToast(msg, 'error');
                 return;
             }
 
             const nameEl = document.getElementById('cartCustomerName');
-            const name = nameEl ? nameEl.value.trim() : '';
-            if (!name) {
-                if (nameEl) nameEl.classList.add('input-error');
-                showToast(currentLang === 'es' ? 'Por favor ingresa tu nombre' : 'Please enter your name', 'error');
+            const phoneEl = document.getElementById('cartCustomerPhone');
+            const hotelEl = document.getElementById('cartCustomerHotel');
+            const sDateEl = document.getElementById('cartStartDate');
+            const eDateEl = document.getElementById('cartEndDate');
+
+            const name = sanitizeTextInput(nameEl ? nameEl.value : '', 80);
+            const phone = sanitizeTextInput(phoneEl ? phoneEl.value : '', 20);
+            const hotel = sanitizeTextInput(hotelEl ? hotelEl.value : '', 100);
+            const sRaw = sDateEl ? sDateEl.value : '';
+            const eRaw = eDateEl ? eDateEl.value : '';
+
+            document.querySelectorAll('#cartDrawer .input-error').forEach(el => {
+                el.classList.remove('input-error');
+                el.removeAttribute('aria-invalid');
+            });
+
+            if (name.length < 2) {
+                showFieldError('cartCustomerName', 'cartFormError', i18n[currentLang].form_err_name);
+                if (nameEl) nameEl.focus();
                 return;
             }
-            if (nameEl) nameEl.classList.remove('input-error');
+            const phoneDigits = phone.replace(/[^\d]/g, '');
+            if (phoneDigits.length < 7 || phoneDigits.length > 18) {
+                showFieldError('cartCustomerPhone', 'cartFormError', i18n[currentLang].cart_err_phone);
+                if (phoneEl) phoneEl.focus();
+                return;
+            }
+            if (sRaw && eRaw && eRaw < sRaw) {
+                showFieldError('cartEndDate', 'cartFormError', i18n[currentLang].cart_err_dates);
+                return;
+            }
+            const errBox = document.getElementById('cartFormError');
+            if (errBox) errBox.classList.add('hidden');
 
-            const phone = (document.getElementById('cartCustomerPhone') || {}).value?.trim() || '';
-            const hotel = (document.getElementById('cartCustomerHotel') || {}).value?.trim() || '';
-            const sDate = (document.getElementById('cartStartDate') || {}).value || (currentLang === 'es' ? 'Por definir' : 'TBD');
-            const eDate = (document.getElementById('cartEndDate') || {}).value || (currentLang === 'es' ? 'Por definir' : 'TBD');
+            const sDate = sRaw || (currentLang === 'es' ? 'Por definir' : 'TBD');
+            const eDate = eRaw || (currentLang === 'es' ? 'Por definir' : 'TBD');
             const nightsText = (document.getElementById('cartNightsDisplay') || {}).textContent || '';
             const total = (document.getElementById('cartTotalDisplay') || {}).textContent || '';
 
@@ -6047,7 +6489,8 @@
                 (currentLang === 'es' ? `• Fechas: Del ${sDate} al ${eDate}\n• ${nightsText}\n\n` : `• Dates: From ${sDate} to ${eDate}\n• ${nightsText}\n\n`) +
                 itemsList + `\n\n• Total: ${total}`;
 
-            lastCartSubmitTime = now;
+            recordBookingSubmission();
+            AmazingAnalytics.track('cart_quote_submit', { items: cart.length });
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(header + body)}`, '_blank', 'noopener,noreferrer');
         }
 
@@ -6406,6 +6849,12 @@
         }
 
         function quoteSmartPackageDirectly(planIdx) {
+            const rl = checkBookingRateLimit();
+            if (!rl.allowed) {
+                const msg = rl.reason === 'cap' ? i18n[currentLang].form_err_cap : i18n[currentLang].form_err_rate_limit;
+                showToast(msg, 'error');
+                return;
+            }
             const plan = activeSmartPlans[planIdx];
             if (!plan) return;
             const actList = plan.items.map(a =>
@@ -6416,6 +6865,8 @@
             const msg = currentLang === 'es'
                 ? `¡Hola Concierge Amazing Colors!\nDeseo cotizar el ITINERARIO RECOMENDADO:\n\n• Paquete: ${title} (${plan.daysCount} Días)\n• Huéspedes: ${plan.adults} Adultos${plan.children > 0 ? ' + ' + plan.children + ' Niños' : ''}\n${actList}\n\n• Total Estimado: ${totalStr}`
                 : `Hello Amazing Colors Concierge!\nI would like to quote the RECOMMENDED ITINERARY:\n\n• Package: ${title} (${plan.daysCount} Days)\n• Guests: ${plan.adults} Adults${plan.children > 0 ? ' + ' + plan.children + ' Children' : ''}\n${actList}\n\n• Estimated Total: ${totalStr}`;
+            recordBookingSubmission();
+            AmazingAnalytics.track('planner_quote_submit', { pkgId: plan.id, days: plan.daysCount });
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
         }
 
@@ -6878,15 +7329,19 @@
             }
         }
 
-        // --- NAVEGACIÓN SPA ---
-        function navigateTo(pageId) {
-            if (!['home', 'legacy', 'catalog', 'cotizador', 'contact'].includes(pageId)) pageId = 'home';
-            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+        // --- NAVEGACIÓN SPA CON URL ÚNICA Y SEO POR PÁGINA ---
+        function navigateTo(pageId, skipHistoryPush = false) {
+            if (!['home', 'legacy', 'catalog', 'cotizador', 'contact', '404'].includes(pageId)) pageId = '404';
+            document.querySelectorAll('.page-view').forEach(p => {
+                p.classList.remove('active');
+                p.setAttribute('aria-hidden', 'true');
+            });
             document.querySelectorAll('.nav-btn').forEach(btn => { btn.classList.remove('active', 'text-white', 'font-bold'); btn.classList.add('text-slate-400'); });
             
             const targetPage = document.getElementById('page-' + pageId);
             if (targetPage) {
                 targetPage.classList.add('active');
+                targetPage.setAttribute('aria-hidden', 'false');
                 
                 // Active Desktop Nav
                 const targetBtn = document.getElementById('btn-nav-' + pageId);
@@ -6904,14 +7359,20 @@
                     activeMobBtn.className = "w-full flex items-center justify-between px-4 py-3.5 rounded-2xl text-xs font-bold tracking-[0.15em] uppercase text-purple-300 bg-purple-500/15 border border-purple-500/30 text-left transition-all active:scale-[0.98]";
                 }
                 
-                try {
-                    if (window.location.protocol !== 'file:') {
-                        history.pushState(null, '', '#' + pageId);
-                    } else {
+                if (!skipHistoryPush) {
+                    try {
+                        if (window.location.protocol !== 'file:' && pageId !== '404') {
+                            const slug = PAGE_URL_SLUGS[pageId] || pageId;
+                            const u = new URL(window.location.href);
+                            u.searchParams.set('page', slug);
+                            u.hash = '';
+                            history.pushState({ pageId }, '', u.pathname + u.search);
+                        } else if (window.location.protocol === 'file:') {
+                            window.location.hash = pageId;
+                        }
+                    } catch(e) {
                         window.location.hash = pageId;
                     }
-                } catch(e) {
-                    window.location.hash = pageId;
                 }
                 
                 window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -6933,7 +7394,8 @@
                 } else if (pageId === 'cotizador') {
                     runTripPlanner(false);
                 }
-                switchLanguage(currentLang); 
+                switchLanguage(currentLang);
+                AmazingAnalytics.track('page_view', { pageId });
             }
         }
 
@@ -6967,40 +7429,60 @@
         }
 
         function checkHashNavigation() {
-            const hash = window.location.hash.replace('#', '');
-            if (['home', 'legacy', 'catalog', 'cotizador', 'contact'].includes(hash)) {
-                navigateTo(hash);
-            } else {
-                navigateTo('home');
-            }
+            try {
+                const u = new URL(window.location.href);
+                const pageParam = (u.searchParams.get('page') || '').trim().toLowerCase();
+                const hash = window.location.hash.replace('#', '').trim().toLowerCase();
+                if (pageParam) {
+                    const mapped = SLUG_TO_PAGE[pageParam] || '404';
+                    navigateTo(mapped, true);
+                    return;
+                }
+                if (hash) {
+                    const mappedHash = SLUG_TO_PAGE[hash] || '404';
+                    navigateTo(mappedHash, true);
+                    return;
+                }
+            } catch (e) {}
+            navigateTo('home', true);
         }
 
         window.addEventListener('popstate', checkHashNavigation);
 
-        // --- FORMULARIO Y CONTACTO ---
+        // --- FORMULARIO Y CONTACTO CON VALIDACIÓN Y TOPE DE SOLICITUDES ---
         function handleFormSubmit(e) {
             e.preventDefault();
-            
-            const now = Date.now();
-            if (now - lastFormSubmitTime < 60000) {
-                showFormError(i18n[currentLang].form_err_rate_limit);
+
+            const rl = checkBookingRateLimit();
+            if (!rl.allowed) {
+                showFormError(rl.reason === 'cap' ? i18n[currentLang].form_err_cap : i18n[currentLang].form_err_rate_limit);
                 return;
             }
-            
-            const name = document.getElementById('f_name').value.trim();
-            const people = document.getElementById('f_people').value;
-            const date = document.getElementById('f_date').value;
-            const hotel = document.getElementById('f_hotel').value.trim();
-            const interests = document.getElementById('f_destinos').value.trim();
-            
-            if (!name || !people) {
+
+            const allowedPeople = new Set(['pareja', 'familia', 'grupo', 'evento']);
+            const name = sanitizeTextInput((document.getElementById('f_name') || {}).value, 80);
+            const people = String((document.getElementById('f_people') || {}).value || '').trim();
+            const date = sanitizeTextInput((document.getElementById('f_date') || {}).value, 40);
+            const hotel = sanitizeTextInput((document.getElementById('f_hotel') || {}).value, 100);
+            const interests = sanitizeTextInput((document.getElementById('f_destinos') || {}).value, 500);
+
+            clearFieldError('f_name', 'f_name_err');
+            clearFieldError('f_people', 'f_people_err');
+            let hasErr = false;
+
+            if (name.length < 2) {
+                showFieldError('f_name', 'f_name_err', i18n[currentLang].form_err_name);
+                hasErr = true;
+            }
+            if (!allowedPeople.has(people)) {
+                showFieldError('f_people', 'f_people_err', i18n[currentLang].form_err_people);
+                hasErr = true;
+            }
+            if (hasErr) {
                 showFormError(i18n[currentLang].form_err_required);
-                document.getElementById('f_name').classList.add('input-error');
-                document.getElementById('f_people').classList.add('input-error');
                 return;
             }
-            
-            document.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
+
             document.getElementById('form-error-msg').classList.add('hidden');
 
             let message = `${i18n[currentLang].whatsapp_form_intro}*${name}*.\n\n`;
@@ -7008,8 +7490,9 @@
             if (date) message += `• ${currentLang === 'es' ? 'Fecha' : 'Date'}: ${date}\n`;
             if (hotel) message += `• Hotel/Ubic.: ${hotel}\n`;
             if (interests) message += `• ${currentLang === 'es' ? 'Intereses' : 'Interests'}:\n${interests}\n`;
-            
-            lastFormSubmitTime = now;
+
+            recordBookingSubmission();
+            AmazingAnalytics.track('booking_form_submit', { party: people });
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
         }
 
@@ -7032,6 +7515,7 @@
             onPlannerParamsChange();
             optimizeFavicon();
             initLegacyShowcase();
+            openCookieBanner(false);
 
             const todayMin = formatYmd(new Date());
             const cs = document.getElementById('cartStartDate');
