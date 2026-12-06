@@ -239,9 +239,31 @@
             will-change: transform, opacity;
             transition: transform 0.1s linear, opacity 0.15s ease-out;
         }
+        @keyframes legacyKenBurns {
+            0% { transform: scale(1.03) translate3d(0, 0, 0); }
+            100% { transform: scale(1.11) translate3d(-1.2%, -0.8%, 0); }
+        }
+        .legacy-kenburns {
+            animation: legacyKenBurns 14s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+        @keyframes legacyMarquee {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+        .legacy-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: legacyMarquee 42s linear infinite;
+            will-change: transform;
+        }
+        .legacy-marquee-wrap:hover .legacy-marquee-track {
+            animation-play-state: paused;
+        }
         @media (prefers-reduced-motion: reduce) {
             .reveal-up { opacity: 1; transform: none; transition: none; }
             .scroll-parallax-hero, .scroll-fade-layer { transform: none !important; opacity: 1 !important; }
+            .legacy-kenburns, .legacy-marquee-track { animation: none !important; transform: none !important; }
         }
         
         .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -877,28 +899,317 @@
 
             </section>
 
-            <!-- VISTA: LEGACY CON HERO FULL-BLEED Y EFECTOS DE SCROLL -->
+            <!-- VISTA: LEGACY CON HERO ATMOSFÉRICO, GALERÍA SENSORIAL Y TRANSICIONES -->
             <section id="page-legacy" class="page-view w-full max-w-full relative z-10 bg-[#f5f5f7]">
-                <!-- HERO LEGADO FULL-BLEED -->
-                <div class="relative w-full min-h-[76vh] sm:min-h-[84vh] flex items-center overflow-hidden py-16 sm:py-24 bg-[#070b14]">
-                    <img id="legacy-hero-img" src="./cnt.jpg" alt="Amazing Colors Legacy" data-scroll-parallax="0.30" class="scroll-parallax-hero absolute inset-0 w-full h-full object-cover object-center scale-[1.06] select-none pointer-events-none" onerror="this.src='https://beamazingcolors.github.io/oficial/cnt.jpg'">
+                <!-- HERO LEGADO FULL-BLEED CON CROSSFADE DE FONDOS Y PARALLAX -->
+                <div class="relative w-full min-h-[76vh] sm:min-h-[86vh] flex items-center overflow-hidden py-14 sm:py-24 bg-[#070b14]">
+                    <img id="legacy-hero-img" src="./cnt.jpg" alt="Amazing Colors Legacy" data-scroll-parallax="0.28" class="scroll-parallax-hero legacy-kenburns absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ease-out opacity-100 select-none pointer-events-none" onerror="this.src='https://beamazingcolors.github.io/oficial/cnt.jpg'">
                     <div class="absolute inset-0 bg-gradient-to-r from-[#060913]/92 via-[#060913]/68 to-[#060913]/30 pointer-events-none"></div>
-                    <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
+                    <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/70 to-transparent pointer-events-none"></div>
 
                     <div id="legacy-hero-content" data-scroll-fade="legacy" class="scroll-fade-layer relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                         <div class="max-w-3xl text-center lg:text-left space-y-5 sm:space-y-6 reveal-up">
                             <p class="text-slate-300 tracking-[0.26em] text-[11px] sm:text-xs uppercase font-bold" data-i18n="legacy_badge">Nuestra Trayectoria & Filosofía</p>
-                            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-display leading-[1.08] text-white tracking-tight drop-shadow-sm" data-i18n-html="legacy_hero_title">
+                            <h2 class="text-[1.85rem] sm:text-5xl lg:text-6xl font-extrabold font-display leading-[1.08] text-white tracking-tight drop-shadow-sm" data-i18n-html="legacy_hero_title">
                                 Nacimos en <span class="bg-gradient-to-r from-[#38bdf8] via-[#a78bfa] to-[#f472b6] bg-clip-text text-transparent">2021</span> para redefinir el viaje privado de alta gama.
                             </h2>
-                            <p class="text-sm sm:text-base md:text-lg text-slate-200 leading-relaxed font-normal max-w-2xl mx-auto lg:mx-0" data-i18n="legacy_desc">
+                            <p class="text-[13px] sm:text-base md:text-lg text-slate-200 leading-relaxed font-normal max-w-2xl mx-auto lg:mx-0" data-i18n="legacy_desc">
                                 Mientras el mundo entero experimentaba profundos cambios, nosotros decidimos mirar hacia el horizonte del Caribe Mexicano y crear una propuesta diferente. Nos propusimos diseñar experiencias completamente libres de filas, personalizadas al detalle y enfocadas en revelar la verdadera esencia y pureza de Cancún y la Riviera Maya.
                             </p>
-                            <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                            <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
                                 <button type="button" onclick="navigateTo('catalog')" class="w-full sm:w-auto px-7 py-3.5 sm:py-4 bg-gradient-to-r from-[#0071e3] via-[#8b5cf6] to-[#ec4899] text-white font-bold tracking-[0.14em] text-xs uppercase rounded-full shadow-lg shadow-purple-500/30 cursor-pointer whitespace-nowrap" data-i18n="btn_explore_catalog">
                                     Explorar Catálogo
                                 </button>
+                                <button type="button" onclick="scrollToLegacyEmotion()" class="w-full sm:w-auto px-7 py-3.5 sm:py-4 bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-md font-bold tracking-[0.14em] text-xs uppercase rounded-full shadow-sm inline-flex items-center justify-center gap-2 whitespace-nowrap leading-none cursor-pointer">
+                                    <span class="leading-none" data-i18n="legacy_feel_btn">Sentir el Caribe</span>
+                                    <i class="fas fa-chevron-down text-[10px] leading-none shrink-0"></i>
+                                </button>
                             </div>
+
+                            <!-- Indicadores interactivos de escenas del Hero -->
+                            <div class="pt-4 flex items-center justify-center lg:justify-start gap-2.5">
+                                <button type="button" data-legacy-hero-dot="0" onclick="setLegacyHeroSlide(0)" aria-label="Escena 1" class="no-rainbow-hover cursor-pointer h-1.5 w-10 rounded-full bg-gradient-to-r from-[#38bdf8] via-[#a78bfa] to-[#f472b6] transition-all duration-500"></button>
+                                <button type="button" data-legacy-hero-dot="1" onclick="setLegacyHeroSlide(1)" aria-label="Escena 2" class="no-rainbow-hover cursor-pointer h-1.5 w-5 rounded-full bg-white/35 hover:bg-white/60 transition-all duration-500"></button>
+                                <button type="button" data-legacy-hero-dot="2" onclick="setLegacyHeroSlide(2)" aria-label="Escena 3" class="no-rainbow-hover cursor-pointer h-1.5 w-5 rounded-full bg-white/35 hover:bg-white/60 transition-all duration-500"></button>
+                                <button type="button" data-legacy-hero-dot="3" onclick="setLegacyHeroSlide(3)" aria-label="Escena 4" class="no-rainbow-hover cursor-pointer h-1.5 w-5 rounded-full bg-white/35 hover:bg-white/60 transition-all duration-500"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BLOQUE 2: MANIFIESTO SENSORIAL + EXPLORADOR DE ESCENAS DEL CARIBE -->
+                <div id="legacy-emotion-gallery" class="w-full py-14 sm:py-24 bg-white border-b border-slate-200/80 relative z-10 overflow-hidden">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="max-w-4xl mb-10 sm:mb-14 reveal-up">
+                            <p class="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-purple-600 font-bold mb-3" data-i18n="legacy_manifesto_badge">El Ritual del Paraíso</p>
+                            <h3 class="text-2xl sm:text-4xl md:text-5xl font-extrabold font-display text-[#1d1d1f] tracking-tight leading-[1.1] mb-4" data-i18n-html="legacy_manifesto_title">
+                                No coleccionas boletos. <span class="bg-gradient-to-r from-[#0071e3] via-[#8b5cf6] to-[#ec4899] bg-clip-text text-transparent">Coleccionas escalofríos de libertad.</span>
+                            </h3>
+                            <p class="text-[#6e6e73] text-sm sm:text-base md:text-lg leading-relaxed max-w-3xl" data-i18n="legacy_manifesto_desc">
+                                El instante en que el motor se apaga frente al arrecife turquesa, el eco de un cenote milenario al amanecer y el brindis bajo un cielo encendido sobre el Caribe. Eso es lo que custodiamos en cada travesía.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-stretch reveal-up">
+                            <!-- ESCENARIO FOTOGRÁFICO PRINCIPAL CON CROSSFADE SUAVE -->
+                            <div class="lg:col-span-7 relative rounded-2xl sm:rounded-3xl overflow-hidden min-h-[320px] sm:min-h-[470px] shadow-2xl group bg-[#070b14] flex flex-col justify-end">
+                                <img id="legacy-scene-img" src="./SAY.jpg" alt="Amaneceres en Altamar" class="absolute inset-0 w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-105 opacity-100" onerror="handleImgError(this, 'yates')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/92 via-black/45 to-black/15 pointer-events-none"></div>
+
+                                <div class="absolute top-3.5 right-3.5 sm:top-6 sm:right-6 z-20 flex items-center gap-2">
+                                    <button type="button" onclick="cycleLegacyScene(-1)" class="no-rainbow-hover cursor-pointer w-9 h-9 rounded-full bg-black/45 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white flex items-center justify-center transition-all" aria-label="Anterior">
+                                        <i class="fas fa-chevron-left text-xs"></i>
+                                    </button>
+                                    <button type="button" onclick="cycleLegacyScene(1)" class="no-rainbow-hover cursor-pointer w-9 h-9 rounded-full bg-black/45 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white flex items-center justify-center transition-all" aria-label="Siguiente">
+                                        <i class="fas fa-chevron-right text-xs"></i>
+                                    </button>
+                                </div>
+
+                                <div class="relative z-10 p-5 sm:p-8 md:p-10 text-white space-y-2.5 sm:space-y-3">
+                                    <div class="flex items-center gap-3 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-bold text-slate-300">
+                                        <span id="legacy-scene-num" class="text-white">01</span>
+                                        <span class="text-white/40">/</span>
+                                        <span id="legacy-scene-tag">Horizonte Infinito</span>
+                                    </div>
+                                    <h4 id="legacy-scene-title" class="text-xl sm:text-3xl font-extrabold font-display leading-tight text-white">
+                                        Amaneceres Privados en Altamar
+                                    </h4>
+                                    <p id="legacy-scene-desc" class="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-xl">
+                                        Proa abierta hacia Isla Mujeres, arrecifes cristalinos sin multitudes y la brisa tibia del Caribe marcando el pulso del día.
+                                    </p>
+                                    <div class="pt-1.5 sm:pt-2">
+                                        <button type="button" onclick="triggerLegacySceneAction()" class="px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-[#0071e3] via-[#8b5cf6] to-[#ec4899] text-white font-bold text-[11px] uppercase tracking-[0.15em] inline-flex items-center justify-center gap-2 whitespace-nowrap leading-none shadow-lg cursor-pointer">
+                                            <span id="legacy-scene-cta-label" class="leading-none">Ver Embarcaciones</span>
+                                            <i class="fas fa-arrow-right text-[10px] leading-none shrink-0"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 4 CAPÍTULOS VISUALES SELECCIONABLES -->
+                            <div class="lg:col-span-5 flex flex-col justify-between gap-3 sm:gap-4">
+                                <button type="button" data-legacy-card="0" onclick="selectLegacyScene(0)" class="no-rainbow-hover cursor-pointer w-full text-left bg-white rounded-2xl p-3 sm:p-4 border-2 border-purple-400 shadow-lg flex items-center gap-3 sm:gap-4 transition-all duration-300">
+                                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden shrink-0 bg-slate-900">
+                                        <img src="./SAY.jpg" alt="Horizonte Infinito" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" onerror="handleImgError(this, 'yates')">
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center justify-between gap-2 mb-1">
+                                            <span class="text-[10px] uppercase tracking-[0.18em] text-purple-600 font-bold" data-i18n="legacy_s1_tag">Horizonte Infinito</span>
+                                            <span class="font-display text-xs font-extrabold text-purple-600">01</span>
+                                        </div>
+                                        <h4 class="text-[#1d1d1f] font-display font-bold text-sm sm:text-base leading-snug mb-1" data-i18n="legacy_s1_title">Amaneceres Privados en Altamar</h4>
+                                        <p class="text-[11px] sm:text-xs text-[#6e6e73] line-clamp-2 leading-relaxed" data-i18n="legacy_s1_desc">Proa abierta hacia Isla Mujeres, arrecifes cristalinos sin multitudes y la brisa tibia del Caribe marcando el pulso del día.</p>
+                                    </div>
+                                </button>
+
+                                <button type="button" data-legacy-card="1" onclick="selectLegacyScene(1)" class="no-rainbow-hover cursor-pointer w-full text-left bg-[#f7f7f9] hover:bg-white rounded-2xl p-3 sm:p-4 border border-slate-200/90 hover:border-purple-300 shadow-sm flex items-center gap-3 sm:gap-4 transition-all duration-300">
+                                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden shrink-0 bg-slate-900">
+                                        <img src="./assets/experiences/xenotes.jpg" alt="Santuarios Esmeralda" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" onerror="handleImgError(this, 'tours')">
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center justify-between gap-2 mb-1">
+                                            <span class="text-[10px] uppercase tracking-[0.18em] text-slate-400 font-bold" data-i18n="legacy_s2_tag">Santuarios Esmeralda</span>
+                                            <span class="font-display text-xs font-extrabold text-slate-400">02</span>
+                                        </div>
+                                        <h4 class="text-[#1d1d1f] font-display font-bold text-sm sm:text-base leading-snug mb-1" data-i18n="legacy_s2_title">Cenotes Milenarios & Selva Viva</h4>
+                                        <p class="text-[11px] sm:text-xs text-[#6e6e73] line-clamp-2 leading-relaxed" data-i18n="legacy_s2_desc">Aguas sagradas filtradas por piedra caliza donde cada haz de sol transforma el silencio de la jungla en puro asombro.</p>
+                                    </div>
+                                </button>
+
+                                <button type="button" data-legacy-card="2" onclick="selectLegacyScene(2)" class="no-rainbow-hover cursor-pointer w-full text-left bg-[#f7f7f9] hover:bg-white rounded-2xl p-3 sm:p-4 border border-slate-200/90 hover:border-purple-300 shadow-sm flex items-center gap-3 sm:gap-4 transition-all duration-300">
+                                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden shrink-0 bg-slate-900">
+                                        <img src="./assets/experiences/columbus.jpg" alt="Veladas Doradas" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" onerror="handleImgError(this, 'tours')">
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center justify-between gap-2 mb-1">
+                                            <span class="text-[10px] uppercase tracking-[0.18em] text-slate-400 font-bold" data-i18n="legacy_s3_tag">Veladas Doradas</span>
+                                            <span class="font-display text-xs font-extrabold text-slate-400">03</span>
+                                        </div>
+                                        <h4 class="text-[#1d1d1f] font-display font-bold text-sm sm:text-base leading-snug mb-1" data-i18n="legacy_s3_title">Brindis Frente al Ocaso Caribeño</h4>
+                                        <p class="text-[11px] sm:text-xs text-[#6e6e73] line-clamp-2 leading-relaxed" data-i18n="legacy_s3_desc">Cenas románticas sobre madera clásica, copas al viento y un cielo que se enciende en tonos ámbar, violeta y cobalto.</p>
+                                    </div>
+                                </button>
+
+                                <button type="button" data-legacy-card="3" onclick="selectLegacyScene(3)" class="no-rainbow-hover cursor-pointer w-full text-left bg-[#f7f7f9] hover:bg-white rounded-2xl p-3 sm:p-4 border border-slate-200/90 hover:border-purple-300 shadow-sm flex items-center gap-3 sm:gap-4 transition-all duration-300">
+                                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden shrink-0 bg-slate-900">
+                                        <img src="./assets/experiences/chichen-vip.png" alt="Legado Ancestral" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" onerror="handleImgError(this, 'tours')">
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center justify-between gap-2 mb-1">
+                                            <span class="text-[10px] uppercase tracking-[0.18em] text-slate-400 font-bold" data-i18n="legacy_s4_tag">Legado Ancestral</span>
+                                            <span class="font-display text-xs font-extrabold text-slate-400">04</span>
+                                        </div>
+                                        <h4 class="text-[#1d1d1f] font-display font-bold text-sm sm:text-base leading-snug mb-1" data-i18n="legacy_s4_title">Maravillas Mayas a Tu Propio Ritmo</h4>
+                                        <p class="text-[11px] sm:text-xs text-[#6e6e73] line-clamp-2 leading-relaxed" data-i18n="legacy_s4_desc">Pirámides legendarias y costas arqueológicas frente al mar descubiertas con logística VIP desde la puerta de tu hotel.</p>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BLOQUE 3: TRÍPTICO INMERSIVO ("TRES LATIDOS DEL PARAÍSO") -->
+                <div class="w-full py-14 sm:py-20 bg-[#f5f5f7] border-b border-slate-200/80 relative z-10 overflow-hidden">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14 reveal-up">
+                            <p class="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-slate-400 font-bold mb-2.5" data-i18n="legacy_tri_badge">Esencia Sin Límites</p>
+                            <h3 class="text-2xl sm:text-4xl md:text-5xl font-extrabold font-display text-[#1d1d1f] tracking-tight leading-[1.12]" data-i18n-html="legacy_tri_title">
+                                Tres Latidos que Encienden el <span class="bg-gradient-to-r from-[#0071e3] via-[#8b5cf6] to-[#ec4899] bg-clip-text text-transparent">Caribe Mexicano</span>
+                            </h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-7 reveal-up">
+                            <div onclick="filterCatalog('tour'); navigateTo('catalog');" class="group cursor-pointer relative rounded-3xl overflow-hidden min-h-[340px] sm:min-h-[420px] shadow-xl bg-[#070b14] flex flex-col justify-end border border-slate-200/70 hover:border-purple-400 transition-all duration-500">
+                                <img src="./assets/experiences/bacalar-plus.jpg" alt="Lagunas Cristalinas" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" onerror="handleImgError(this, 'tours')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent pointer-events-none"></div>
+                                <div class="relative z-10 p-6 sm:p-7 text-white space-y-2">
+                                    <span class="text-[10px] uppercase tracking-[0.22em] text-cyan-300 font-bold block" data-i18n="legacy_tri1_tag">Siete Tonos de Azul</span>
+                                    <h4 class="text-xl sm:text-2xl font-display font-extrabold leading-tight" data-i18n="legacy_tri1_title">Turquesa en Estado Puro</h4>
+                                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed" data-i18n="legacy_tri1_desc">De los bancos de arena de Holbox a la laguna luminosa de Bacalar: horizontes donde el agua parece iluminada desde adentro.</p>
+                                </div>
+                            </div>
+
+                            <div onclick="filterCatalog('yate'); navigateTo('catalog');" class="group cursor-pointer relative rounded-3xl overflow-hidden min-h-[340px] sm:min-h-[420px] shadow-xl bg-[#070b14] flex flex-col justify-end border border-slate-200/70 hover:border-purple-400 transition-all duration-500">
+                                <img src="./BTY.jpg" alt="Travesías en Yate" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" onerror="handleImgError(this, 'yates')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent pointer-events-none"></div>
+                                <div class="relative z-10 p-6 sm:p-7 text-white space-y-2">
+                                    <span class="text-[10px] uppercase tracking-[0.22em] text-purple-300 font-bold block" data-i18n="legacy_tri2_tag">Soberanía en el Mar</span>
+                                    <h4 class="text-xl sm:text-2xl font-display font-extrabold leading-tight" data-i18n="legacy_tri2_title">Tu Propia Cubierta Privada</h4>
+                                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed" data-i18n="legacy_tri2_desc">Música a tu gusto, capitán dedicado y caletas cristalinas donde el tiempo corre solo al ritmo de tu grupo.</p>
+                                </div>
+                            </div>
+
+                            <div onclick="navigateTo('cotizador')" class="group cursor-pointer relative rounded-3xl overflow-hidden min-h-[340px] sm:min-h-[420px] shadow-xl bg-[#070b14] flex flex-col justify-end border border-slate-200/70 hover:border-purple-400 transition-all duration-500">
+                                <img src="./assets/experiences/holbox-plus.png" alt="Paraísos Escondidos" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" onerror="handleImgError(this, 'tours')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent pointer-events-none"></div>
+                                <div class="relative z-10 p-6 sm:p-7 text-white space-y-2">
+                                    <span class="text-[10px] uppercase tracking-[0.22em] text-pink-300 font-bold block" data-i18n="legacy_tri3_tag">Diseño a Medida</span>
+                                    <h4 class="text-xl sm:text-2xl font-display font-extrabold leading-tight" data-i18n="legacy_tri3_title">Cada Día Como Obra Maestra</h4>
+                                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed" data-i18n="legacy_tri3_desc">Combinamos adrenalina nocturna en la selva, cultura viva y descanso frente al océano en itinerarios sin fricciones.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BLOQUE 4: TIRA CINEMATOGRÁFICA CONTINUA DE POSTALES REALES + CIERRE ÉPICO -->
+                <div class="w-full py-14 sm:py-20 bg-[#070b14] text-white relative z-10 overflow-hidden">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 reveal-up">
+                        <div>
+                            <p class="text-[11px] uppercase tracking-[0.26em] text-purple-400 font-bold mb-2" data-i18n="legacy_gal_badge">Galería en Movimiento</p>
+                            <h3 class="text-2xl sm:text-4xl font-extrabold font-display tracking-tight text-white" data-i18n-html="legacy_gal_title">
+                                Postales que <span class="bg-gradient-to-r from-[#38bdf8] via-[#a78bfa] to-[#f472b6] bg-clip-text text-transparent">Se Quedan Contigo</span>
+                            </h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 max-w-md leading-relaxed" data-i18n="legacy_gal_desc">
+                            Pasa el cursor sobre cualquier escena para pausar o haz clic para explorar la colección completa.
+                        </p>
+                    </div>
+
+                    <div class="legacy-marquee-wrap w-full overflow-hidden pb-4">
+                        <div class="legacy-marquee-track gap-4 sm:gap-6 px-4">
+                            <!-- Set 1 -->
+                            <div onclick="filterCatalog('yate'); navigateTo('catalog');" class="cursor-pointer group relative w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden shrink-0 border border-white/15 bg-slate-900">
+                                <img src="./DMR.jpg" alt="Yate Dreamer" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="handleImgError(this, 'yates')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 left-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white" data-i18n="legacy_strip1">Yates de Autor</span>
+                            </div>
+                            <div onclick="filterCatalog('tour'); navigateTo('catalog');" class="cursor-pointer group relative w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden shrink-0 border border-white/15 bg-slate-900">
+                                <img src="./XCT.png" alt="Xcaret Paraíso" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="handleImgError(this, 'tours')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 left-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white" data-i18n="legacy_strip2">Cultura & Ríos Sagrados</span>
+                            </div>
+                            <div onclick="filterCatalog('tour'); navigateTo('catalog');" class="cursor-pointer group relative w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden shrink-0 border border-white/15 bg-slate-900">
+                                <img src="./assets/experiences/cat-01.png" alt="Catamarán Isla Mujeres" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="handleImgError(this, 'tours')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 left-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white" data-i18n="legacy_strip3">Vela Turquesa</span>
+                            </div>
+                            <div onclick="filterCatalog('tour'); navigateTo('catalog');" class="cursor-pointer group relative w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden shrink-0 border border-white/15 bg-slate-900">
+                                <img src="./assets/experiences/tulum-akumal.png" alt="Tulum y Tortugas" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="handleImgError(this, 'tours')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 left-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white" data-i18n="legacy_strip4">Ruinas Frente al Mar</span>
+                            </div>
+                            <div onclick="filterCatalog('yate'); navigateTo('catalog');" class="cursor-pointer group relative w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden shrink-0 border border-white/15 bg-slate-900">
+                                <img src="./MNT.jpg" alt="Yate Manatee" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="handleImgError(this, 'yates')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 left-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white" data-i18n="legacy_strip5">Travesías VIP</span>
+                            </div>
+                            <div onclick="filterCatalog('tour'); navigateTo('catalog');" class="cursor-pointer group relative w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden shrink-0 border border-white/15 bg-slate-900">
+                                <img src="./assets/experiences/xplor-fuego.jpg" alt="Xplor Fuego" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="handleImgError(this, 'tours')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 left-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white" data-i18n="legacy_strip6">Adrenalina Nocturna</span>
+                            </div>
+                            <div onclick="filterCatalog('tour'); navigateTo('catalog');" class="cursor-pointer group relative w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden shrink-0 border border-white/15 bg-slate-900">
+                                <img src="./assets/experiences/sian-kaan.jpg" alt="Reserva Sian Kaan" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="handleImgError(this, 'tours')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 left-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white" data-i18n="legacy_strip7">Biosfera Virgen</span>
+                            </div>
+                            <div onclick="filterCatalog('transportacion'); navigateTo('catalog');" class="cursor-pointer group relative w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden shrink-0 border border-white/15 bg-slate-900">
+                                <img src="./TRW.png" alt="Traslados Privados VIP" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="handleImgError(this, 'transportacion')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 left-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white" data-i18n="legacy_strip8">Lujo Puerta a Puerta</span>
+                            </div>
+
+                            <!-- Set 2 duplicado para loop continuo sin cortes -->
+                            <div onclick="filterCatalog('yate'); navigateTo('catalog');" aria-hidden="true" class="cursor-pointer group relative w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden shrink-0 border border-white/15 bg-slate-900">
+                                <img src="./DMR.jpg" alt="Yate Dreamer" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="handleImgError(this, 'yates')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 left-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white" data-i18n="legacy_strip1">Yates de Autor</span>
+                            </div>
+                            <div onclick="filterCatalog('tour'); navigateTo('catalog');" aria-hidden="true" class="cursor-pointer group relative w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden shrink-0 border border-white/15 bg-slate-900">
+                                <img src="./XCT.png" alt="Xcaret Paraíso" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="handleImgError(this, 'tours')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 left-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white" data-i18n="legacy_strip2">Cultura & Ríos Sagrados</span>
+                            </div>
+                            <div onclick="filterCatalog('tour'); navigateTo('catalog');" aria-hidden="true" class="cursor-pointer group relative w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden shrink-0 border border-white/15 bg-slate-900">
+                                <img src="./assets/experiences/cat-01.png" alt="Catamarán Isla Mujeres" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="handleImgError(this, 'tours')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 left-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white" data-i18n="legacy_strip3">Vela Turquesa</span>
+                            </div>
+                            <div onclick="filterCatalog('tour'); navigateTo('catalog');" aria-hidden="true" class="cursor-pointer group relative w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden shrink-0 border border-white/15 bg-slate-900">
+                                <img src="./assets/experiences/tulum-akumal.png" alt="Tulum y Tortugas" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="handleImgError(this, 'tours')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 left-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white" data-i18n="legacy_strip4">Ruinas Frente al Mar</span>
+                            </div>
+                            <div onclick="filterCatalog('yate'); navigateTo('catalog');" aria-hidden="true" class="cursor-pointer group relative w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden shrink-0 border border-white/15 bg-slate-900">
+                                <img src="./MNT.jpg" alt="Yate Manatee" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="handleImgError(this, 'yates')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 left-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white" data-i18n="legacy_strip5">Travesías VIP</span>
+                            </div>
+                            <div onclick="filterCatalog('tour'); navigateTo('catalog');" aria-hidden="true" class="cursor-pointer group relative w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden shrink-0 border border-white/15 bg-slate-900">
+                                <img src="./assets/experiences/xplor-fuego.jpg" alt="Xplor Fuego" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="handleImgError(this, 'tours')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 left-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white" data-i18n="legacy_strip6">Adrenalina Nocturna</span>
+                            </div>
+                            <div onclick="filterCatalog('tour'); navigateTo('catalog');" aria-hidden="true" class="cursor-pointer group relative w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden shrink-0 border border-white/15 bg-slate-900">
+                                <img src="./assets/experiences/sian-kaan.jpg" alt="Reserva Sian Kaan" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="handleImgError(this, 'tours')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 left-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white" data-i18n="legacy_strip7">Biosfera Virgen</span>
+                            </div>
+                            <div onclick="filterCatalog('transportacion'); navigateTo('catalog');" aria-hidden="true" class="cursor-pointer group relative w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden shrink-0 border border-white/15 bg-slate-900">
+                                <img src="./TRW.png" alt="Traslados Privados VIP" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="handleImgError(this, 'transportacion')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 left-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white" data-i18n="legacy_strip8">Lujo Puerta a Puerta</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CIERRE DE ALTO IMPACTO -->
+                    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 text-center reveal-up">
+                        <p class="text-[11px] uppercase tracking-[0.26em] text-cyan-300 font-bold mb-3" data-i18n="legacy_closing_badge">El Siguiente Capítulo Es Tuyo</p>
+                        <h3 class="text-2xl sm:text-4xl md:text-5xl font-extrabold font-display text-white tracking-tight leading-[1.1] mb-4" data-i18n-html="legacy_closing_title">
+                            El Caribe te espera. <span class="bg-gradient-to-r from-[#38bdf8] via-[#a78bfa] to-[#f472b6] bg-clip-text text-transparent">Haz que vibre a tu medida.</span>
+                        </h3>
+                        <p class="text-xs sm:text-base text-slate-300 max-w-2xl mx-auto mb-7 leading-relaxed" data-i18n="legacy_closing_desc">
+                            Cuéntanos cómo imaginas tu viaje perfecto o calcula al instante tu itinerario ideal con nuestras tarifas oficiales.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                            <button type="button" onclick="navigateTo('contact')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-[#0071e3] via-[#8b5cf6] to-[#ec4899] text-white font-bold text-xs uppercase tracking-[0.16em] shadow-lg shadow-purple-500/30 cursor-pointer whitespace-nowrap" data-i18n="btn_design_itinerary">
+                                Diseñar Itinerario
+                            </button>
+                            <button type="button" onclick="navigateTo('cotizador')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-xs uppercase tracking-[0.16em] backdrop-blur-md cursor-pointer whitespace-nowrap" data-i18n="btn_smart_planner">
+                                Cotizador Inteligente
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -3001,6 +3312,51 @@
                 legacy_title: `Nacimos en <span class="bg-gradient-to-r from-[#0071e3] via-[#8b5cf6] to-[#ec4899] bg-clip-text text-transparent">2021</span> para redefinir el viaje privado de alta gama.`,
                 legacy_hero_title: `Nacimos en <span class="bg-gradient-to-r from-[#38bdf8] via-[#a78bfa] to-[#f472b6] bg-clip-text text-transparent">2021</span> para redefinir el viaje privado de alta gama.`,
                 legacy_desc: "Mientras el mundo entero experimentaba profundos cambios, nosotros decidimos mirar hacia el horizonte del Caribe Mexicano y crear una propuesta diferente. Nos propusimos diseñar experiencias completamente libres de filas, personalizadas al detalle y enfocadas en revelar la verdadera esencia y pureza de Cancún y la Riviera Maya.",
+                legacy_feel_btn: "Sentir el Caribe",
+                legacy_manifesto_badge: "El Ritual del Paraíso",
+                legacy_manifesto_title: `No coleccionas boletos. <span class="bg-gradient-to-r from-[#0071e3] via-[#8b5cf6] to-[#ec4899] bg-clip-text text-transparent">Coleccionas escalofríos de libertad.</span>`,
+                legacy_manifesto_desc: "El instante en que el motor se apaga frente al arrecife turquesa, el eco de un cenote milenario al amanecer y el brindis bajo un cielo encendido sobre el Caribe. Eso es lo que custodiamos en cada travesía.",
+                legacy_s1_tag: "Horizonte Infinito",
+                legacy_s1_title: "Amaneceres Privados en Altamar",
+                legacy_s1_desc: "Proa abierta hacia Isla Mujeres, arrecifes cristalinos sin multitudes y la brisa tibia del Caribe marcando el pulso del día.",
+                legacy_s1_cta: "Ver Embarcaciones",
+                legacy_s2_tag: "Santuarios Esmeralda",
+                legacy_s2_title: "Cenotes Milenarios & Selva Viva",
+                legacy_s2_desc: "Aguas sagradas filtradas por piedra caliza donde cada haz de sol transforma el silencio de la jungla en puro asombro.",
+                legacy_s2_cta: "Explorar Cenotes y Tours",
+                legacy_s3_tag: "Veladas Doradas",
+                legacy_s3_title: "Brindis Frente al Ocaso Caribeño",
+                legacy_s3_desc: "Cenas románticas sobre madera clásica, copas al viento y un cielo que se enciende en tonos ámbar, violeta y cobalto.",
+                legacy_s3_cta: "Descubrir Experiencias",
+                legacy_s4_tag: "Legado Ancestral",
+                legacy_s4_title: "Maravillas Mayas a Tu Propio Ritmo",
+                legacy_s4_desc: "Pirámides legendarias y costas arqueológicas frente al mar descubiertas con logística VIP desde la puerta de tu hotel.",
+                legacy_s4_cta: "Armar Mi Itinerario",
+                legacy_tri_badge: "Esencia Sin Límites",
+                legacy_tri_title: `Tres Latidos que Encienden el <span class="bg-gradient-to-r from-[#0071e3] via-[#8b5cf6] to-[#ec4899] bg-clip-text text-transparent">Caribe Mexicano</span>`,
+                legacy_tri1_tag: "Siete Tonos de Azul",
+                legacy_tri1_title: "Turquesa en Estado Puro",
+                legacy_tri1_desc: "De los bancos de arena de Holbox a la laguna luminosa de Bacalar: horizontes donde el agua parece iluminada desde adentro.",
+                legacy_tri2_tag: "Soberanía en el Mar",
+                legacy_tri2_title: "Tu Propia Cubierta Privada",
+                legacy_tri2_desc: "Música a tu gusto, capitán dedicado y caletas cristalinas donde el tiempo corre solo al ritmo de tu grupo.",
+                legacy_tri3_tag: "Diseño a Medida",
+                legacy_tri3_title: "Cada Día Como Obra Maestra",
+                legacy_tri3_desc: "Combinamos adrenalina nocturna en la selva, cultura viva y descanso frente al océano en itinerarios sin fricciones.",
+                legacy_gal_badge: "Galería en Movimiento",
+                legacy_gal_title: `Postales que <span class="bg-gradient-to-r from-[#38bdf8] via-[#a78bfa] to-[#f472b6] bg-clip-text text-transparent">Se Quedan Contigo</span>`,
+                legacy_gal_desc: "Pasa el cursor sobre cualquier escena para pausar o haz clic para explorar la colección completa.",
+                legacy_strip1: "Yates de Autor",
+                legacy_strip2: "Cultura & Ríos Sagrados",
+                legacy_strip3: "Vela Turquesa",
+                legacy_strip4: "Ruinas Frente al Mar",
+                legacy_strip5: "Travesías VIP",
+                legacy_strip6: "Adrenalina Nocturna",
+                legacy_strip7: "Biosfera Virgen",
+                legacy_strip8: "Lujo Puerta a Puerta",
+                legacy_closing_badge: "El Siguiente Capítulo Es Tuyo",
+                legacy_closing_title: `El Caribe te espera. <span class="bg-gradient-to-r from-[#38bdf8] via-[#a78bfa] to-[#f472b6] bg-clip-text text-transparent">Haz que vibre a tu medida.</span>`,
+                legacy_closing_desc: "Cuéntanos cómo imaginas tu viaje perfecto o calcula al instante tu itinerario ideal con nuestras tarifas oficiales.",
                 catalog_header_badge: "Colección Exclusiva",
                 search_placeholder: "Buscar experiencia, destino o embarcación...",
                 catalog_syncing: "Sincronizando inventario exclusivo...",
@@ -3207,6 +3563,51 @@
                 legacy_title: `Born in <span class="bg-gradient-to-r from-[#0071e3] via-[#8b5cf6] to-[#ec4899] bg-clip-text text-transparent">2021</span> to redefine ultra-luxury private travel.`,
                 legacy_hero_title: `Born in <span class="bg-gradient-to-r from-[#38bdf8] via-[#a78bfa] to-[#f472b6] bg-clip-text text-transparent">2021</span> to redefine ultra-luxury private travel.`,
                 legacy_desc: "While the world was transforming, we turned our gaze toward the Mexican Caribbean horizon to craft an extraordinary alternative. We set out to curate journeys completely free from crowds and queues, customized down to the finest detail to showcase the pure soul of Cancún and Riviera Maya.",
+                legacy_feel_btn: "Feel the Caribbean",
+                legacy_manifesto_badge: "The Paradise Ritual",
+                legacy_manifesto_title: `You don't just collect photos. <span class="bg-gradient-to-r from-[#0071e3] via-[#8b5cf6] to-[#ec4899] bg-clip-text text-transparent">You collect chills of pure freedom.</span>`,
+                legacy_manifesto_desc: "The moment the yacht engines hush beside a turquoise reef, the echo of an ancient cenote at sunrise, and a sunset toast across a blazing Caribbean sky. That is what we safeguard on every journey.",
+                legacy_s1_tag: "Endless Horizon",
+                legacy_s1_title: "Private Mornings at Open Sea",
+                legacy_s1_desc: "Open bow sailing toward Isla Mujeres, crystal-clear reefs far from crowds, and warm Caribbean breezes setting your pace.",
+                legacy_s1_cta: "View Private Yachts",
+                legacy_s2_tag: "Emerald Sanctuaries",
+                legacy_s2_title: "Ancient Cenotes & Living Jungle",
+                legacy_s2_desc: "Sacred waters filtered through limestone where every beam of morning sunlight turns deep jungle silence into pure wonder.",
+                legacy_s2_cta: "Explore Cenotes & Tours",
+                legacy_s3_tag: "Golden Evenings",
+                legacy_s3_title: "Sunset Toasts Over Calm Waters",
+                legacy_s3_desc: "Romantic dinners over classic teak decks, glasses raised to the breeze, and skies ablaze in amber, violet, and cobalt.",
+                legacy_s3_cta: "Discover Experiences",
+                legacy_s4_tag: "Ancestral Heritage",
+                legacy_s4_title: "Mayan Wonders at Your Own Pace",
+                legacy_s4_desc: "Legendary pyramids and oceanfront archaeological cliffs experienced with seamless VIP logistics from your hotel lobby.",
+                legacy_s4_cta: "Build My Itinerary",
+                legacy_tri_badge: "Boundless Essence",
+                legacy_tri_title: `Three Heartbeats Igniting the <span class="bg-gradient-to-r from-[#0071e3] via-[#8b5cf6] to-[#ec4899] bg-clip-text text-transparent">Mexican Caribbean</span>`,
+                legacy_tri1_tag: "Seven Shades of Blue",
+                legacy_tri1_title: "Turquoise in Purest Form",
+                legacy_tri1_desc: "From Holbox sandbars to Bacalar's luminous lagoon: horizons where the water glows as if lit from beneath.",
+                legacy_tri2_tag: "Sovereignty at Sea",
+                legacy_tri2_title: "Your Own Private Deck",
+                legacy_tri2_desc: "Your curated playlist, a dedicated captain, and secluded coves where time moves solely at your group's rhythm.",
+                legacy_tri3_tag: "Tailored Masterpiece",
+                legacy_tri3_title: "Every Day Crafted to Thrill",
+                legacy_tri3_desc: "We blend nocturnal jungle adrenaline, living heritage, and oceanfront serenity into effortless private itineraries.",
+                legacy_gal_badge: "Motion Gallery",
+                legacy_gal_title: `Postcards That <span class="bg-gradient-to-r from-[#38bdf8] via-[#a78bfa] to-[#f472b6] bg-clip-text text-transparent">Stay With You</span>`,
+                legacy_gal_desc: "Hover over any moment to pause the reel, or click to explore the full curated collection.",
+                legacy_strip1: "Signature Yachts",
+                legacy_strip2: "Culture & Sacred Rivers",
+                legacy_strip3: "Turquoise Sails",
+                legacy_strip4: "Oceanfront Ruins",
+                legacy_strip5: "VIP Voyages",
+                legacy_strip6: "Night Adrenaline",
+                legacy_strip7: "Pristine Biosphere",
+                legacy_strip8: "Door-to-Door Luxury",
+                legacy_closing_badge: "The Next Chapter Is Yours",
+                legacy_closing_title: `The Caribbean awaits. <span class="bg-gradient-to-r from-[#38bdf8] via-[#a78bfa] to-[#f472b6] bg-clip-text text-transparent">Make it pulse to your rhythm.</span>`,
+                legacy_closing_desc: "Share your dream journey with us or calculate your tailored itinerary in real time with official rates.",
                 catalog_header_badge: "Exclusive Collection",
                 search_placeholder: "Search experience, destination or vessel...",
                 catalog_syncing: "Synchronizing exclusive inventory...",
@@ -3667,6 +4068,7 @@
                 renderCalendarWidget('contact');
             }
             if (typeof selectPillar === 'function') selectPillar(activePillarIdx);
+            if (typeof selectLegacyScene === 'function') selectLegacyScene(activeLegacySceneIdx);
             if (typeof runTripPlanner === 'function') runTripPlanner(false);
             if (typeof calculateCartNights === 'function') calculateCartNights();
             if (typeof renderCartItems === 'function') renderCartItems();
@@ -6295,8 +6697,8 @@
                 const cIdx = Number(btn.getAttribute('data-pillar-card'));
                 const isSel = cIdx === safeIdx;
                 btn.className = isSel
-                    ? "no-rainbow-hover cursor-pointer w-full text-left bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-purple-400 shadow-lg flex items-center gap-4 transition-all duration-300"
-                    : "no-rainbow-hover cursor-pointer w-full text-left bg-[#f7f7f9] hover:bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 hover:border-purple-300 shadow-sm flex items-center gap-4 transition-all duration-300";
+                    ? "no-rainbow-hover cursor-pointer w-full text-left bg-white rounded-2xl p-3 sm:p-4 border-2 border-purple-400 shadow-lg flex items-center gap-3 sm:gap-4 transition-all duration-300"
+                    : "no-rainbow-hover cursor-pointer w-full text-left bg-[#f7f7f9] hover:bg-white rounded-2xl p-3 sm:p-4 border border-slate-200/90 hover:border-purple-300 shadow-sm flex items-center gap-3 sm:gap-4 transition-all duration-300";
                 const spans = btn.querySelectorAll('span.uppercase, span.font-display');
                 spans.forEach(sp => {
                     sp.classList.toggle('text-purple-600', isSel);
@@ -6312,6 +6714,124 @@
         function triggerActivePillarAction() {
             const item = PILLARS_SHOWCASE[activePillarIdx] || PILLARS_SHOWCASE[0];
             if (item && typeof item.action === 'function') item.action();
+        }
+
+        // ==========================================
+        // LEGACY CINEMATOGRÁFICO (HERO CROSSFADE + ESCENAS)
+        // ==========================================
+        const LEGACY_HERO_SLIDES = [
+            './cnt.jpg',
+            './ANG.jpg',
+            './assets/experiences/cenotes-yucatan.png',
+            './assets/experiences/tulum-akumal.png'
+        ];
+        let activeLegacyHeroIdx = 0;
+        let legacyHeroTimer = null;
+
+        function setLegacyHeroSlide(idx) {
+            const safeIdx = ((Number(idx) || 0) % LEGACY_HERO_SLIDES.length + LEGACY_HERO_SLIDES.length) % LEGACY_HERO_SLIDES.length;
+            activeLegacyHeroIdx = safeIdx;
+            const imgEl = document.getElementById('legacy-hero-img');
+            if (imgEl) {
+                const targetSrc = LEGACY_HERO_SLIDES[safeIdx];
+                if (imgEl.getAttribute('src') !== targetSrc) {
+                    imgEl.style.opacity = '0.35';
+                    setTimeout(() => {
+                        imgEl.src = targetSrc;
+                        imgEl.onload = () => { imgEl.style.opacity = '1'; };
+                        imgEl.onerror = () => { imgEl.style.opacity = '1'; };
+                    }, 180);
+                }
+            }
+            document.querySelectorAll('[data-legacy-hero-dot]').forEach(dot => {
+                const dIdx = Number(dot.getAttribute('data-legacy-hero-dot'));
+                dot.className = (dIdx === safeIdx)
+                    ? "no-rainbow-hover cursor-pointer h-1.5 w-10 rounded-full bg-gradient-to-r from-[#38bdf8] via-[#a78bfa] to-[#f472b6] transition-all duration-500"
+                    : "no-rainbow-hover cursor-pointer h-1.5 w-5 rounded-full bg-white/35 hover:bg-white/60 transition-all duration-500";
+            });
+        }
+
+        let activeLegacySceneIdx = 0;
+        let legacySceneTimer = null;
+        const LEGACY_SCENES = [
+            { num: '01', img: './SAY.jpg', fallback: 'yates', tagKey: 'legacy_s1_tag', titleKey: 'legacy_s1_title', descKey: 'legacy_s1_desc', ctaKey: 'legacy_s1_cta', action: () => { filterCatalog('yate'); navigateTo('catalog'); } },
+            { num: '02', img: './assets/experiences/xenotes.jpg', fallback: 'tours', tagKey: 'legacy_s2_tag', titleKey: 'legacy_s2_title', descKey: 'legacy_s2_desc', ctaKey: 'legacy_s2_cta', action: () => { filterCatalog('tour'); navigateTo('catalog'); } },
+            { num: '03', img: './assets/experiences/columbus.jpg', fallback: 'tours', tagKey: 'legacy_s3_tag', titleKey: 'legacy_s3_title', descKey: 'legacy_s3_desc', ctaKey: 'legacy_s3_cta', action: () => { filterCatalog('tour'); navigateTo('catalog'); } },
+            { num: '04', img: './assets/experiences/chichen-vip.png', fallback: 'tours', tagKey: 'legacy_s4_tag', titleKey: 'legacy_s4_title', descKey: 'legacy_s4_desc', ctaKey: 'legacy_s4_cta', action: () => { navigateTo('cotizador'); } }
+        ];
+
+        function selectLegacyScene(idx) {
+            const safeIdx = ((Number(idx) || 0) % LEGACY_SCENES.length + LEGACY_SCENES.length) % LEGACY_SCENES.length;
+            activeLegacySceneIdx = safeIdx;
+            const sc = LEGACY_SCENES[safeIdx];
+            const dict = i18n[currentLang] || i18n['es'];
+
+            const imgEl = document.getElementById('legacy-scene-img');
+            const numEl = document.getElementById('legacy-scene-num');
+            const tagEl = document.getElementById('legacy-scene-tag');
+            const titleEl = document.getElementById('legacy-scene-title');
+            const descEl = document.getElementById('legacy-scene-desc');
+            const ctaLbl = document.getElementById('legacy-scene-cta-label');
+
+            if (imgEl && imgEl.getAttribute('src') !== sc.img) {
+                imgEl.style.opacity = '0.45';
+                imgEl.src = sc.img;
+                imgEl.alt = dict[sc.titleKey] || '';
+                imgEl.onerror = () => handleImgError(imgEl, sc.fallback);
+                requestAnimationFrame(() => { imgEl.style.opacity = '1'; });
+            }
+            if (numEl) numEl.textContent = sc.num;
+            if (tagEl) tagEl.textContent = dict[sc.tagKey] || '';
+            if (titleEl) titleEl.textContent = dict[sc.titleKey] || '';
+            if (descEl) descEl.textContent = dict[sc.descKey] || '';
+            if (ctaLbl) ctaLbl.textContent = dict[sc.ctaKey] || '';
+
+            document.querySelectorAll('[data-legacy-card]').forEach(btn => {
+                const cIdx = Number(btn.getAttribute('data-legacy-card'));
+                const isSel = cIdx === safeIdx;
+                btn.className = isSel
+                    ? "no-rainbow-hover cursor-pointer w-full text-left bg-white rounded-2xl p-3 sm:p-4 border-2 border-purple-400 shadow-lg flex items-center gap-3 sm:gap-4 transition-all duration-300"
+                    : "no-rainbow-hover cursor-pointer w-full text-left bg-[#f7f7f9] hover:bg-white rounded-2xl p-3 sm:p-4 border border-slate-200/90 hover:border-purple-300 shadow-sm flex items-center gap-3 sm:gap-4 transition-all duration-300";
+                const spans = btn.querySelectorAll('span.uppercase, span.font-display');
+                spans.forEach(sp => {
+                    sp.classList.toggle('text-purple-600', isSel);
+                    sp.classList.toggle('text-slate-400', !isSel);
+                });
+            });
+        }
+
+        function cycleLegacyScene(delta) {
+            selectLegacyScene(activeLegacySceneIdx + (Number(delta) || 1));
+        }
+
+        function triggerLegacySceneAction() {
+            const sc = LEGACY_SCENES[activeLegacySceneIdx] || LEGACY_SCENES[0];
+            if (sc && typeof sc.action === 'function') sc.action();
+        }
+
+        function scrollToLegacyEmotion() {
+            const target = document.getElementById('legacy-emotion-gallery');
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function initLegacyShowcase() {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            if (!legacyHeroTimer) {
+                legacyHeroTimer = setInterval(() => {
+                    const sec = document.getElementById('page-legacy');
+                    if (sec && sec.classList.contains('active')) {
+                        setLegacyHeroSlide(activeLegacyHeroIdx + 1);
+                    }
+                }, 5200);
+            }
+            if (!legacySceneTimer) {
+                legacySceneTimer = setInterval(() => {
+                    const sec = document.getElementById('page-legacy');
+                    if (sec && sec.classList.contains('active')) {
+                        cycleLegacyScene(1);
+                    }
+                }, 6200);
+            }
         }
 
         // --- NAVEGACIÓN SPA ---
@@ -6467,6 +6987,7 @@
             initCalendars();
             onPlannerParamsChange();
             optimizeFavicon();
+            initLegacyShowcase();
 
             const todayMin = formatYmd(new Date());
             const cs = document.getElementById('cartStartDate');
